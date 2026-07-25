@@ -1,0 +1,12 @@
+Recorded clean replay environment
+=================================
+
+Date: 2026-07-19
+Operating system: macOS / Darwin ARM64
+Python: 3.9.6
+OR-Tools: 9.15.6755
+Master runtime: 347.90 s wall, 342.07 s user, 5.03 s system
+Constructor plus scanner runtime: 8.81 s wall
+
+Python assertions must be enabled. Authoritative entry points reject
+optimized mode.

@@ -1,0 +1,914 @@
+{
+  "b1_certificate_dependency": {
+    "path": "frontier_m2_b1_weighted_phase_certificate.json",
+    "separate_trail_endpoint_cases": {
+      "1,2,1": {
+        "key": [
+          1,
+          2,
+          1
+        ],
+        "maximum_full_rows": 6,
+        "normalized_trails": 4,
+        "omission_offsets": [
+          {
+            "omitted_count": 1,
+            "omitted_start": 0,
+            "special_length": 5,
+            "trails": 2
+          },
+          {
+            "omitted_count": 1,
+            "omitted_start": 4,
+            "special_length": 5,
+            "trails": 2
+          }
+        ],
+        "sharp_configurations": 4
+      },
+      "1,4,2": {
+        "key": [
+          1,
+          4,
+          2
+        ],
+        "maximum_full_rows": 8,
+        "normalized_trails": 4,
+        "omission_offsets": [
+          {
+            "omitted_count": 1,
+            "omitted_start": 0,
+            "special_length": 5,
+            "trails": 2
+          },
+          {
+            "omitted_count": 1,
+            "omitted_start": 4,
+            "special_length": 5,
+            "trails": 2
+          }
+        ],
+        "sharp_configurations": 4
+      }
+    },
+    "sha256": "a3c1dac92b65b14574170cf85bc98b6dd2737909165040d957cdc89cdcbc2c6a"
+  },
+  "coarsening_audit": {
+    "initial_relative_orders": 30,
+    "initial_trails": 1,
+    "maximum_final_trails": 3,
+    "merges": 2,
+    "safe_first_moves": 57,
+    "second_merge_covered_by_general_cyclic_order_audit": true
+  },
+  "format": "frontier-m2-b2-two-defect-phase-certificate-v1",
+  "global_bounds": [
+    {
+      "holes": 10,
+      "one_double_row_bound": 25,
+      "one_double_row_maximizing_splits": [
+        [
+          2,
+          8
+        ],
+        [
+          3,
+          7
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          4
+        ],
+        [
+          7,
+          3
+        ],
+        [
+          8,
+          2
+        ],
+        [
+          9,
+          1
+        ],
+        [
+          10,
+          0
+        ]
+      ],
+      "r": 0,
+      "required_components": 26,
+      "same_or_double_status": "strict",
+      "two_rows_same_trail_bound": 25,
+      "two_rows_same_trail_maximizing_splits": [
+        [
+          2,
+          8
+        ],
+        [
+          3,
+          7
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          4
+        ],
+        [
+          7,
+          3
+        ],
+        [
+          8,
+          2
+        ],
+        [
+          9,
+          1
+        ],
+        [
+          10,
+          0
+        ]
+      ],
+      "two_rows_separate_trails_bound": 26,
+      "two_rows_separate_trails_maximizing_splits": [
+        [
+          3,
+          3,
+          4
+        ],
+        [
+          3,
+          5,
+          2
+        ],
+        [
+          5,
+          3,
+          2
+        ],
+        [
+          5,
+          5,
+          0
+        ]
+      ],
+      "two_rows_separate_trails_status": "endpoint-equality-impossible"
+    },
+    {
+      "holes": 9,
+      "one_double_row_bound": 24,
+      "one_double_row_maximizing_splits": [
+        [
+          3,
+          6
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          7,
+          2
+        ],
+        [
+          9,
+          0
+        ]
+      ],
+      "r": 1,
+      "required_components": 25,
+      "same_or_double_status": "strict",
+      "two_rows_same_trail_bound": 24,
+      "two_rows_same_trail_maximizing_splits": [
+        [
+          3,
+          6
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          7,
+          2
+        ],
+        [
+          9,
+          0
+        ]
+      ],
+      "two_rows_separate_trails_bound": 24,
+      "two_rows_separate_trails_maximizing_splits": [
+        [
+          3,
+          3,
+          3
+        ],
+        [
+          3,
+          4,
+          2
+        ],
+        [
+          3,
+          5,
+          1
+        ],
+        [
+          3,
+          6,
+          0
+        ],
+        [
+          4,
+          3,
+          2
+        ],
+        [
+          4,
+          5,
+          0
+        ],
+        [
+          5,
+          3,
+          1
+        ],
+        [
+          5,
+          4,
+          0
+        ],
+        [
+          6,
+          3,
+          0
+        ]
+      ],
+      "two_rows_separate_trails_status": "strict"
+    },
+    {
+      "holes": 8,
+      "one_double_row_bound": 22,
+      "one_double_row_maximizing_splits": [
+        [
+          2,
+          6
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          7,
+          1
+        ],
+        [
+          8,
+          0
+        ]
+      ],
+      "r": 2,
+      "required_components": 24,
+      "same_or_double_status": "strict",
+      "two_rows_same_trail_bound": 22,
+      "two_rows_same_trail_maximizing_splits": [
+        [
+          2,
+          6
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          7,
+          1
+        ],
+        [
+          8,
+          0
+        ]
+      ],
+      "two_rows_separate_trails_bound": 23,
+      "two_rows_separate_trails_maximizing_splits": [
+        [
+          3,
+          3,
+          2
+        ],
+        [
+          3,
+          5,
+          0
+        ],
+        [
+          5,
+          3,
+          0
+        ]
+      ],
+      "two_rows_separate_trails_status": "strict"
+    },
+    {
+      "holes": 7,
+      "one_double_row_bound": 21,
+      "one_double_row_maximizing_splits": [
+        [
+          3,
+          4
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          7,
+          0
+        ]
+      ],
+      "r": 3,
+      "required_components": 23,
+      "same_or_double_status": "strict",
+      "two_rows_same_trail_bound": 21,
+      "two_rows_same_trail_maximizing_splits": [
+        [
+          3,
+          4
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          7,
+          0
+        ]
+      ],
+      "two_rows_separate_trails_bound": 21,
+      "two_rows_separate_trails_maximizing_splits": [
+        [
+          3,
+          3,
+          1
+        ],
+        [
+          3,
+          4,
+          0
+        ],
+        [
+          4,
+          3,
+          0
+        ]
+      ],
+      "two_rows_separate_trails_status": "strict"
+    },
+    {
+      "holes": 6,
+      "one_double_row_bound": 19,
+      "one_double_row_maximizing_splits": [
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          6,
+          0
+        ]
+      ],
+      "r": 4,
+      "required_components": 22,
+      "same_or_double_status": "strict",
+      "two_rows_same_trail_bound": 19,
+      "two_rows_same_trail_maximizing_splits": [
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          6,
+          0
+        ]
+      ],
+      "two_rows_separate_trails_bound": 20,
+      "two_rows_separate_trails_maximizing_splits": [
+        [
+          3,
+          3,
+          0
+        ]
+      ],
+      "two_rows_separate_trails_status": "strict"
+    },
+    {
+      "holes": 5,
+      "one_double_row_bound": 18,
+      "one_double_row_maximizing_splits": [
+        [
+          3,
+          2
+        ],
+        [
+          5,
+          0
+        ]
+      ],
+      "r": 5,
+      "required_components": 21,
+      "same_or_double_status": "strict",
+      "two_rows_same_trail_bound": 18,
+      "two_rows_same_trail_maximizing_splits": [
+        [
+          3,
+          2
+        ],
+        [
+          5,
+          0
+        ]
+      ],
+      "two_rows_separate_trails_bound": 17,
+      "two_rows_separate_trails_maximizing_splits": [
+        [
+          1,
+          3,
+          1
+        ],
+        [
+          1,
+          4,
+          0
+        ],
+        [
+          2,
+          3,
+          0
+        ],
+        [
+          3,
+          1,
+          1
+        ],
+        [
+          3,
+          2,
+          0
+        ],
+        [
+          4,
+          1,
+          0
+        ]
+      ],
+      "two_rows_separate_trails_status": "strict"
+    },
+    {
+      "holes": 4,
+      "one_double_row_bound": 16,
+      "one_double_row_maximizing_splits": [
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          0
+        ]
+      ],
+      "r": 6,
+      "required_components": 20,
+      "same_or_double_status": "strict",
+      "two_rows_same_trail_bound": 16,
+      "two_rows_same_trail_maximizing_splits": [
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          0
+        ]
+      ],
+      "two_rows_separate_trails_bound": 16,
+      "two_rows_separate_trails_maximizing_splits": [
+        [
+          1,
+          3,
+          0
+        ],
+        [
+          3,
+          1,
+          0
+        ]
+      ],
+      "two_rows_separate_trails_status": "strict"
+    },
+    {
+      "holes": 3,
+      "one_double_row_bound": 15,
+      "one_double_row_maximizing_splits": [
+        [
+          3,
+          0
+        ]
+      ],
+      "r": 7,
+      "required_components": 19,
+      "same_or_double_status": "strict",
+      "two_rows_same_trail_bound": 15,
+      "two_rows_same_trail_maximizing_splits": [
+        [
+          3,
+          0
+        ]
+      ],
+      "two_rows_separate_trails_bound": 13,
+      "two_rows_separate_trails_maximizing_splits": [
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          2,
+          0
+        ],
+        [
+          2,
+          1,
+          0
+        ]
+      ],
+      "two_rows_separate_trails_status": "strict"
+    },
+    {
+      "holes": 2,
+      "one_double_row_bound": 13,
+      "one_double_row_maximizing_splits": [
+        [
+          2,
+          0
+        ]
+      ],
+      "r": 8,
+      "required_components": 18,
+      "same_or_double_status": "strict",
+      "two_rows_same_trail_bound": 13,
+      "two_rows_same_trail_maximizing_splits": [
+        [
+          2,
+          0
+        ]
+      ],
+      "two_rows_separate_trails_bound": 12,
+      "two_rows_separate_trails_maximizing_splits": [
+        [
+          1,
+          1,
+          0
+        ]
+      ],
+      "two_rows_separate_trails_status": "strict"
+    },
+    {
+      "holes": 1,
+      "one_double_row_bound": -1,
+      "one_double_row_maximizing_splits": [],
+      "r": 9,
+      "required_components": 17,
+      "same_or_double_status": "vacuous",
+      "two_rows_same_trail_bound": -1,
+      "two_rows_same_trail_maximizing_splits": [],
+      "two_rows_separate_trails_bound": -1,
+      "two_rows_separate_trails_maximizing_splits": [],
+      "two_rows_separate_trails_status": "vacuous"
+    },
+    {
+      "holes": 0,
+      "one_double_row_bound": -1,
+      "one_double_row_maximizing_splits": [],
+      "r": 10,
+      "required_components": 16,
+      "same_or_double_status": "vacuous",
+      "two_rows_same_trail_bound": -1,
+      "two_rows_same_trail_maximizing_splits": [],
+      "two_rows_separate_trails_bound": -1,
+      "two_rows_separate_trails_maximizing_splits": [],
+      "two_rows_separate_trails_status": "vacuous"
+    }
+  ],
+  "ordinary_component_bound_0_to_10": [
+    4,
+    5,
+    7,
+    8,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16
+  ],
+  "solutions": 0,
+  "source_sha256": "a38a0e2b5bad7a5317566202c86d25407724468c67692ec3e001bd404cba4170",
+  "two_hidden_gap_threshold_audit": {
+    "double": [
+      {
+        "excluded_component_threshold": 6,
+        "failed_states": 12,
+        "holes": 2,
+        "nodes": 23,
+        "proved_component_upper": 5
+      },
+      {
+        "excluded_component_threshold": 8,
+        "failed_states": 28,
+        "holes": 3,
+        "nodes": 62,
+        "proved_component_upper": 7
+      },
+      {
+        "excluded_component_threshold": 9,
+        "failed_states": 88,
+        "holes": 4,
+        "nodes": 240,
+        "proved_component_upper": 8
+      },
+      {
+        "excluded_component_threshold": 11,
+        "failed_states": 237,
+        "holes": 5,
+        "nodes": 662,
+        "proved_component_upper": 10
+      },
+      {
+        "excluded_component_threshold": 12,
+        "failed_states": 746,
+        "holes": 6,
+        "nodes": 2077,
+        "proved_component_upper": 11
+      },
+      {
+        "excluded_component_threshold": 14,
+        "failed_states": 1735,
+        "holes": 7,
+        "nodes": 5378,
+        "proved_component_upper": 13
+      },
+      {
+        "excluded_component_threshold": 15,
+        "failed_states": 5188,
+        "holes": 8,
+        "nodes": 16894,
+        "proved_component_upper": 14
+      },
+      {
+        "excluded_component_threshold": 17,
+        "failed_states": 12397,
+        "holes": 9,
+        "nodes": 45979,
+        "proved_component_upper": 16
+      },
+      {
+        "excluded_component_threshold": 18,
+        "failed_states": 35252,
+        "holes": 10,
+        "nodes": 133403,
+        "proved_component_upper": 17
+      }
+    ],
+    "two": [
+      {
+        "excluded_component_threshold": 6,
+        "failed_states": 137,
+        "holes": 2,
+        "nodes": 187,
+        "proved_component_upper": 5
+      },
+      {
+        "excluded_component_threshold": 8,
+        "failed_states": 328,
+        "holes": 3,
+        "nodes": 586,
+        "proved_component_upper": 7
+      },
+      {
+        "excluded_component_threshold": 9,
+        "failed_states": 1438,
+        "holes": 4,
+        "nodes": 2797,
+        "proved_component_upper": 8
+      },
+      {
+        "excluded_component_threshold": 11,
+        "failed_states": 4349,
+        "holes": 5,
+        "nodes": 10790,
+        "proved_component_upper": 10
+      },
+      {
+        "excluded_component_threshold": 12,
+        "failed_states": 15613,
+        "holes": 6,
+        "nodes": 39118,
+        "proved_component_upper": 11
+      },
+      {
+        "excluded_component_threshold": 14,
+        "failed_states": 42451,
+        "holes": 7,
+        "nodes": 119569,
+        "proved_component_upper": 13
+      },
+      {
+        "excluded_component_threshold": 15,
+        "failed_states": 138139,
+        "holes": 8,
+        "nodes": 409602,
+        "proved_component_upper": 14
+      },
+      {
+        "excluded_component_threshold": 17,
+        "failed_states": 334573,
+        "holes": 9,
+        "nodes": 1238222,
+        "proved_component_upper": 16
+      },
+      {
+        "excluded_component_threshold": 18,
+        "failed_states": 1040942,
+        "holes": 10,
+        "nodes": 3984434,
+        "proved_component_upper": 17
+      }
+    ]
+  },
+  "zero_and_one_hidden_gap_reductions": [
+    {
+      "absent_hole_component_bound": 25,
+      "b1_defective_row_bound": 26,
+      "b1_status": "sharp-endpoint-audit-required",
+      "one_visible_hidden_gap": "certified b=1 weighted defective-row relaxation",
+      "r": 0,
+      "zero_visible_hidden_gaps": "strict effective-hole bound if a genuine gap is absent; otherwise exact certified b=0 instance"
+    },
+    {
+      "absent_hole_component_bound": 24,
+      "b1_defective_row_bound": 25,
+      "b1_status": "sharp-endpoint-audit-required",
+      "one_visible_hidden_gap": "certified b=1 weighted defective-row relaxation",
+      "r": 1,
+      "zero_visible_hidden_gaps": "strict effective-hole bound if a genuine gap is absent; otherwise exact certified b=0 instance"
+    },
+    {
+      "absent_hole_component_bound": 22,
+      "b1_defective_row_bound": 23,
+      "b1_status": "strictly-eliminated",
+      "one_visible_hidden_gap": "certified b=1 weighted defective-row relaxation",
+      "r": 2,
+      "zero_visible_hidden_gaps": "strict effective-hole bound if a genuine gap is absent; otherwise exact certified b=0 instance"
+    },
+    {
+      "absent_hole_component_bound": 21,
+      "b1_defective_row_bound": 22,
+      "b1_status": "strictly-eliminated",
+      "one_visible_hidden_gap": "certified b=1 weighted defective-row relaxation",
+      "r": 3,
+      "zero_visible_hidden_gaps": "strict effective-hole bound if a genuine gap is absent; otherwise exact certified b=0 instance"
+    },
+    {
+      "absent_hole_component_bound": 19,
+      "b1_defective_row_bound": 20,
+      "b1_status": "strictly-eliminated",
+      "one_visible_hidden_gap": "certified b=1 weighted defective-row relaxation",
+      "r": 4,
+      "zero_visible_hidden_gaps": "strict effective-hole bound if a genuine gap is absent; otherwise exact certified b=0 instance"
+    },
+    {
+      "absent_hole_component_bound": 18,
+      "b1_defective_row_bound": 19,
+      "b1_status": "strictly-eliminated",
+      "one_visible_hidden_gap": "certified b=1 weighted defective-row relaxation",
+      "r": 5,
+      "zero_visible_hidden_gaps": "strict effective-hole bound if a genuine gap is absent; otherwise exact certified b=0 instance"
+    },
+    {
+      "absent_hole_component_bound": 16,
+      "b1_defective_row_bound": 17,
+      "b1_status": "strictly-eliminated",
+      "one_visible_hidden_gap": "certified b=1 weighted defective-row relaxation",
+      "r": 6,
+      "zero_visible_hidden_gaps": "strict effective-hole bound if a genuine gap is absent; otherwise exact certified b=0 instance"
+    },
+    {
+      "absent_hole_component_bound": 15,
+      "b1_defective_row_bound": 16,
+      "b1_status": "strictly-eliminated",
+      "one_visible_hidden_gap": "certified b=1 weighted defective-row relaxation",
+      "r": 7,
+      "zero_visible_hidden_gaps": "strict effective-hole bound if a genuine gap is absent; otherwise exact certified b=0 instance"
+    },
+    {
+      "absent_hole_component_bound": 13,
+      "b1_defective_row_bound": 13,
+      "b1_status": "strictly-eliminated",
+      "one_visible_hidden_gap": "certified b=1 weighted defective-row relaxation",
+      "r": 8,
+      "zero_visible_hidden_gaps": "strict effective-hole bound if a genuine gap is absent; otherwise exact certified b=0 instance"
+    },
+    {
+      "absent_hole_component_bound": 12,
+      "b1_defective_row_bound": 12,
+      "b1_status": "strictly-eliminated",
+      "one_visible_hidden_gap": "certified b=1 weighted defective-row relaxation",
+      "r": 9,
+      "zero_visible_hidden_gaps": "strict effective-hole bound if a genuine gap is absent; otherwise exact certified b=0 instance"
+    },
+    {
+      "absent_hole_component_bound": -1,
+      "b1_defective_row_bound": -1,
+      "b1_status": "vacuous-no-hole",
+      "one_visible_hidden_gap": "certified b=1 weighted defective-row relaxation",
+      "r": 10,
+      "zero_visible_hidden_gaps": "strict effective-hole bound if a genuine gap is absent; otherwise exact certified b=0 instance"
+    }
+  ]
+}

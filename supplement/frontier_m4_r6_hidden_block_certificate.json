@@ -1,0 +1,70 @@
+{
+  "base_blocks": 22,
+  "base_exposed_classes": 96,
+  "forest_joins": 6,
+  "format": "frontier-m4-r6-hidden-block-certificate-v1",
+  "hidden_classes": 24,
+  "normalized_base_trails": 2,
+  "skeleton": [
+    5,
+    5,
+    5,
+    3,
+    5,
+    5,
+    3,
+    5,
+    5,
+    2,
+    5,
+    5,
+    2,
+    5,
+    5,
+    3,
+    5,
+    5,
+    3,
+    5,
+    5,
+    5
+  ],
+  "solutions": 0,
+  "source_sha256": "a5a7b72a9406f10d098ef0f33cdd877e5566069bf74084f90c19f11b5235bf36",
+  "trail_records": [
+    {
+      "base_block_mask_hex": "000000000000005145005145005144005045",
+      "missing_class_mask_hex": "a00048c14300000012068013280b20",
+      "six_hidden_block_cover": {
+        "candidate_blocks_meeting_missing_classes": 80,
+        "candidate_missing_incidence_histogram": {
+          "1": 42,
+          "2": 30,
+          "3": 6,
+          "5": 2
+        },
+        "failed_states": 0,
+        "found": false,
+        "nodes": 1,
+        "solution_blocks": null
+      }
+    },
+    {
+      "base_block_mask_hex": "000000100000005185001145005144005045",
+      "missing_class_mask_hex": "000048d10600028012068013280b20",
+      "six_hidden_block_cover": {
+        "candidate_blocks_meeting_missing_classes": 76,
+        "candidate_missing_incidence_histogram": {
+          "1": 36,
+          "2": 30,
+          "3": 6,
+          "5": 4
+        },
+        "failed_states": 1,
+        "found": false,
+        "nodes": 77,
+        "solution_blocks": null
+      }
+    }
+  ]
+}

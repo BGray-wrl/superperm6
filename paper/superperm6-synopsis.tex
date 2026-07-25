@@ -1,0 +1,436 @@
+\documentclass[11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,array}
+\usepackage{enumerate}
+\usepackage{microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+
+\newcommand{\RR}{\mathsf{R}}
+\newcommand{\FF}{\mathsf{F}}
+\newcommand{\TT}{\mathsf{T}}
+\newcommand{\GG}{\mathsf{G}}
+\newcommand{\cyc}{\operatorname{c}}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\lean}[1]{{\small\ttfamily #1}}
+
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{3em}
+
+\title{The shortest superpermutation on six symbols:\\a condensed, auditable synopsis}
+\author{}
+\date{July 2026}
+
+\begin{document}
+\maketitle
+\vspace{-2.5em}
+
+\begin{center}
+\emph{Companion to the full write-up ($\sim$18 pp.) and the Lean~4 formalization.}
+\end{center}
+
+\medskip
+
+\noindent\textbf{How to read this.}
+This note is meant to be checkable in an afternoon.  It carries the complete
+logical skeleton of the proof---every definition, every lemma statement, the
+way the pieces combine---with proofs compressed to their essential idea, and it
+pins each step to the exact theorem in the Lean~4 development that discharges
+it.  The finite (computer) claims are collected in Section~\ref{sec:finite} and
+the audit map in Section~\ref{sec:audit}.  Nothing here is asked to be taken on
+faith: the deductive spine is meant to be readable directly, and every step is
+either a short argument, a classical citation, or a named machine-checked
+theorem you can open and inspect.  The one thing worth agreeing on up front is
+the trust model (Section~\ref{sec:audit}): the proof is verified by Lean's
+kernel, with the finite enumerations admitted through the \code{native\_decide}
+evaluator; there is no \code{sorry} and no hand-written axiom.
+
+\section{The result}\label{sec:result}
+
+A \emph{superpermutation} on $n$ symbols is a word over $\{1,\dots,n\}$ that
+contains all $n!$ permutations as factors (contiguous subwords); $s(n)$ is the
+least length of one.  The values $s(1),\dots,s(5)=1,3,9,33,153$ are classical;
+$s(6)$ was the smallest open case.  Houston~\cite{Houston} found a word of
+length $872$; the best lower bound was $868$ (the cyclic-class count of the
+anonymous / Houston--Pantone--Vatter argument~\cite{HPV}, raised by one).  We
+prove the matching lower bound.
+
+\begin{theorem}\label{thm:main}
+$s(6)=872$.
+\end{theorem}
+
+The upper bound is Houston's and is re-verified directly
+(Section~\ref{sec:upper}).  The lower bound $s(6)\ge872$ is the new content; it
+assumes nothing about the hypothetical word---no symmetry, palindromicity, or
+special structure.  The argument has four stages, each shrinking the
+description of a hypothetical short word:
+\[
+  \text{word }\le871
+  \;\xrightarrow{\ \S\ref{sec:cover}\ }\;
+  \text{cheap cover }(r,q,p)
+  \;\xrightarrow{\ \S\ref{sec:orbit}\ }\;
+  \text{55 profiles}
+  \;\xrightarrow{\ \S\ref{sec:defect}\ }\;
+  \text{152 cases}
+  \;\xrightarrow{\ \S\ref{sec:coarsen}\text{--}\ref{sec:elim}\ }\;
+  \bot .
+\]
+
+\section{From words to cheap covers}\label{sec:cover}
+
+Identify a permutation of $[6]=\{1,\dots,6\}$ with the six-letter word listing
+its values.  For words $x,y$, the \emph{overlap cost} $d(x,y)$ is the least
+number of symbols one must append to $x$ so that the result ends in $y$; $d$
+obeys the triangle inequality.
+
+\begin{lemma}[Path formulation]\label{lem:path}
+There is a superpermutation of length $\le L$ iff there is an ordering
+$x_1,\dots,x_{720}$ of the $720$ permutations with
+$6+\sum_i d(x_i,x_{i+1})\le L$.  Hence a shortest superpermutation is a
+minimum-weight Hamiltonian path in the overlap graph, of length $6+(\text{weight})$.
+\end{lemma}
+
+\emph{Proof.} Overlapping an ordering greedily gives a word of length
+$6+\sum_i d$.  Conversely, in any superpermutation pick one occurrence of each
+permutation and sort by start position; consecutive overlap costs sum to at
+most the word length minus $6$.  The converse allows repeated factors, so it
+restricts the word in no way. \hfill$\square$
+
+For $x=x_1\cdots x_6$ set $\RR(x)=x_2x_3x_4x_5x_6x_1$ (rotation) and
+$\FF(x)=x_2x_3x_4x_5x_1x_6$ (rotate the first five, fix the last).  The
+$\RR$-orbits are the $120$ \emph{cyclic classes} (size $6$); the $\FF$-orbits
+are $144$ \emph{insertion blocks} (size $5$).  Each vertex has one cost-one
+successor, $\RR x$; two cost-two successors, of which after normalization only
+the \emph{proper} one $x_3x_4x_5x_6x_2x_1$ survives; the rest cost $\ge3$.
+
+\begin{lemma}[Normalization]\label{lem:norm}
+A minimum-weight Hamiltonian path with the most cost-one edges uses no edge
+$x\to\RR^2x$.
+\end{lemma}
+
+\emph{Proof.} If $x\to\RR^2x$ occurs, move $u=\RR x$ out of its current spot
+(bridging its neighbours if interior, dropping its one edge if an endpoint;
+weight does not rise, by the triangle inequality) and insert it as
+$x\to u\to\RR^2x$, turning one cost-two edge into two cost-one edges.  Neither
+edge at $u$'s old spot was cost one (the only cost-one edges at $u$ are $x\to u$
+and $u\to\RR^2x$, and neither is on the path).  So the weight is unchanged and
+the cost-one count rises---contradiction. \hfill$\square$
+
+\smallskip
+\noindent\textbf{The cheap cover.}
+Suppose a superpermutation of length $\le871$ exists.  By
+Lemmas~\ref{lem:path}--\ref{lem:norm} take a normalized path of weight
+$\le865$ and delete every edge of cost $\ge4$, leaving a cover of the $720$
+permutations by $p\ge1$ cheap paths.  Bounding each deleted edge below by $4$
+gives a \emph{capped length} $L_c\le$ (true length) $\le871$.  Break the cover
+into maximal cost-one runs.  An acyclic selection uses $\le5$ of a class's $6$
+rotation edges, so with $600-r$ cost-one edges there are $120+r$ runs; the
+proper cost-two edges join them into $q$ chains, and cost-three edges join
+those into $p$ paths.  With $x_1,x_2,x_3$ the retained edge counts,
+\[
+  x_1=600-r,\quad x_2=120+r-q,\quad x_3=q-p,\qquad
+  L_c=6+x_1+2x_2+3x_3+4(p-1)=842+r+q+p .
+\]
+So $L_c\le871$ is exactly
+\begin{equation}\label{eq:rqp}
+  r+q+p\le29 .
+  \tag{$\ast$}
+\end{equation}
+
+\section{The orbit inequality and the frontier}\label{sec:orbit}
+
+Let $S$ be the set of the $120+r$ run starts, so $|S|=120+r$; every cyclic
+class meets $S$.  Reading each class's starts in $\RR$-order as a cycle defines
+a permutation $A$ of $S$ whose cycles are the $120$ classes and whose
+transposition length is $|S|-120=r$.  Let $M$ be the number of insertion blocks
+meeting $S$, $U$ their union ($|U|=5M$), and $Q$ the multigraph on those $M$
+blocks whose $r$ edges are the transpositions of $A$; let $k$ be its number of
+components.
+
+\begin{lemma}[Orbit inequality]\label{lem:orbit}
+$r+q\ge24+\ceil{r/5}$.
+\end{lemma}
+
+\emph{Proof.} The components of $Q$ are the orbits of $\langle\FF,A\rangle$ on
+$U$.  Since $r$ edges join $M$ vertices into $\ge M-r$ components, $M-k\le r$.
+The retained cost-two chains follow $\TT=\FF A$ (the run from start $s$ ends at
+$\RR^{-1}A(s)$, whose proper cost-two successor is $\FF(A(s))$), so every
+$\TT$-orbit lies in one component and the $q$ chains meet all $k$ of them:
+$k\le q$.  Finally $120+r=|S|\le|U|=5M\le5(r+q)$; take ceilings. \hfill$\square$
+
+Combining \eqref{eq:rqp}, Lemma~\ref{lem:orbit}, and $p\ge1,\,q\ge p$ leaves
+$115$ integer triples $(r,q,p)$.  Deleting cost-three edges to raise $p$
+reduces to the \emph{frontier} $r+q+p=29$ (still $L_c\le871$), on which
+$p\le5-\ceil{r/5}$; counting gives exactly $\mathbf{55}$ profiles.
+
+\section{The defect equation and the registry}\label{sec:defect}
+
+Put $u=|U\setminus S|=5(M-24)-r$ (the \emph{holes}) and
+\[
+  m=M-24,\quad a=r-(M-k),\quad b=q-k,\quad \eta=p-1
+  \qquad(\text{all }\ge0),
+\]
+so $u=5m-r$ and $k=24+m-r+a$.  Substituting into the frontier identity
+$r+q+p=29$ gives the \emph{defect equation}
+\begin{equation}\label{eq:defect}
+  m+a+b+\eta=4 .
+\end{equation}
+To constrain $b$ we use one classical fact ($\cyc$ counts cycles, fixed points
+included).
+
+\begin{lemma}[Genus of a permutation pair]\label{lem:genus}
+For permutations $P,Q$ of a finite set $E$ with $\langle P,Q\rangle$ having $k$
+orbits, $\cyc(P)+\cyc(Q)+\cyc(PQ)=|E|+2k-2g$ for a unique integer $g\ge0$.
+\end{lemma}
+
+Parity ($g\in\mathbb Z$) is the sign identity
+$\cyc(P)+\cyc(Q)+\cyc(PQ)\equiv|E|\pmod2$; nonnegativity ($g\ge0$) is the
+classical genus bound for the $3$-constellation $(P,Q,(PQ)^{-1})$
+\cite{Jacques,LZ}.  (The manuscript's earlier ribbon-graph justification was
+imprecise on orientation; Lean proves $g\ge0$ outright, convention-free, by a
+fixed-space inequality in finite-dimensional linear algebra.)
+
+Extend $A$ to $U$ fixing holes.  Then $\cyc_U(\FF)=M$ and $\cyc_U(A)=120+u$, so
+Lemma~\ref{lem:genus} for $(\FF,A)$ gives
+\[
+  \cyc_U(\TT)=k+a-2g\quad(a\ge2g),\qquad\text{whence}\qquad b=a-2g+h,
+\]
+where $h=q-\cyc_U(\TT)\ge0$ (chain fragmentation beyond the faces).  Together
+with \eqref{eq:defect} and $a\le r\le5m$ (and $r=0$ when $m=0$), the
+nonnegative solutions are the \textbf{21 families} of Table~\ref{tab:reg}; with
+the admissible values of $r$ they split into \textbf{152 cases}.
+
+\begin{table}[h]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}l l l@{\hskip 2em} l l l@{}}
+\toprule
+$m$ & $(a,b,\eta;g,h)$ & $r$ & $m$ & $(a,b,\eta;g,h)$ & $r$\\
+\midrule
+$0$ & $(0,b,4-b;0,b)$, $b\le4$ & $0$        & $2$ & $(1,1,0;0,0)$ & $1$--$10$\\
+$1$ & $(0,b,3-b;0,b)$, $b\le3$ & $0$--$5$   & $2$ & $(2,0,0;1,0)$ & $2$--$10$\\
+$1$ & $(1,1,1;0,0)$, $(1,2,0;0,1)$ & $1$--$5$ & $3$ & $(0,0,1;0,0)$ & $0$--$15$\\
+$1$ & $(2,0,1;1,0)$, $(2,1,0;1,1)$ & $2$--$5$ & $3$ & $(0,1,0;0,1)$ & $0$--$15$\\
+$2$ & $(0,b,2-b;0,b)$, $b\le2$ & $0$--$10$  & $4$ & $(0,0,0;0,0)$ & $0$--$20$\\
+\bottomrule
+\end{tabular}
+\caption{The $21$ defect-four families (the five $m=0$, four $m=1$ forest,
+etc.\ are grouped by pattern). Their $r$-ranges give $152$ cases.}
+\label{tab:reg}
+\end{table}
+
+\section{Coarsening to a finite certificate}\label{sec:coarsen}
+
+Each case is now attached to a compact combinatorial object, and we prove a
+genuine cover always produces one.  A \emph{row} is a nonempty cyclic interval
+of an insertion block (there are $144\cdot5\cdot5=3600$); it carries a
+\emph{head} and \emph{tail} triple, and rows are \emph{compatible} when
+tail~$=$~head.  A \emph{marked row} is a row with a set of \emph{omitted}
+interior positions (concealed holes); its \emph{visible} classes are the cyclic
+classes of its non-omitted positions, and its \emph{charge} is
+$(5-\text{length})+\#\{\text{omitted}\}$.
+
+\begin{definition}[Coarsened certificate]\label{def:cert}
+For $(k,\tau,u,b)$: a list of $k$ marked rows on $\le\tau$ trails with
+(C1)~consecutive rows compatible; (C2)~pairwise distinct blocks and disjoint
+visible classes; (C3)~total charge $\le u$; (C4)~$\le b$ omitted runs, each
+strictly interior (the pattern selected--hole--selected--hole--selected if two
+in a row).  It is a \emph{forest} certificate if it has no omitted positions,
+total charge exactly $u$, and $r-a$ \emph{payload} blocks (disjoint from the
+row blocks) meeting every cyclic class invisible among the rows.
+\end{definition}
+
+\begin{lemma}[Bridge]\label{lem:bridge}
+Every cover realizing a registry case yields a coarsened certificate with
+$k=24+m-r+a$, $\tau=\eta+1+b$, $u=5m-r$, of one of three kinds:
+\textup{(i)}~it has an omitted run; \textup{(ii)}~its charge is $\le u-1$; or
+\textup{(iii)}~it is a forest certificate.  When $b=0$, only \textup{(iii)}
+occurs.
+\end{lemma}
+
+\emph{Idea.}  A repeated \emph{surgery} (merge two cyclically adjacent chains of
+a $\TT$-cycle into one row, adding $\le1$ trail; some adjacent pair always
+allows it) contracts each $\TT$-cycle to one row, leaving $\cyc_U(\TT)=k+a-2g$
+rows.  Retain one contracted cycle per quotient component and delete the other
+$a-2g$; the deletions add $\le a-2g$ trail breaks, and the whole operation fits
+in $p+h+(a-2g)=\eta+1+b$ trails.  What survives is $k$ rows, one per component,
+with distinct blocks and disjoint \emph{selected} classes.  Classifying the $b$
+hidden gaps then gives the trichotomy: an in-block gap becomes an omitted run
+(i); an off-block gap costs a hole no row charges (ii); all-artificial gaps
+leave exactly the holes of the retained cuts, a forest certificate
+(iii). \hfill$\square$
+
+\noindent\textbf{Relaxation principle.}
+A certificate records only \emph{visible} classes and lets concealed ones
+collide.  Hence it is a relaxation of the cover it comes from: \emph{if no
+certificate with the case's parameters exists, no such cover exists.}  All that
+remains is to empty each parameter set.
+
+\section{Capacities and elimination}\label{sec:elim}
+
+Two facts bound how many rows a trail carries.  First, the ``next full block''
+map $\GG$ has order four, so a \emph{maximal run of consecutive}
+\emph{full} (length-five) rows has length $\le4$ (\lean{Rows.G}); a nonfull row
+resets this, so a trail with resets can hold more.  Second, with holes, an
+exhaustive search over the $3600$ rows computes a capacity table $c(X,H)$ (with
+$X$ resets of total hole-weight $H$) and its relaxation
+\[
+  B(u)=\max_{X,\ H\le u}\{c(X,H)+X+u-H\},
+\]
+a proven upper bound on the rows of one trail with $u$ holes, with values for
+$u=0,\dots,20$
+\[
+  4,5,7,8,10,11,12,13,14,15,16,17,19,20,22,23,24,25,26,27,28;
+\]
+likewise $C_4(u)=\max_{\sum u_i=u}\sum B(u_i)=16,17,19,20,22,23$ for $u\le5$
+(\lean{Capacity.*}).  Most eliminations are a strict bound ``capacity $<k$''; the
+sharp cases, where capacity meets $k$, die instead by exact template/payload
+searches:
+
+\begin{itemize}
+\item[$m=0$:] $24$ full rows on $\le p+b=5$ trails, each all-full so $\le4$
+  each: $24\le20$, impossible.
+\item[$m=1$:] $k=20+u+a\ge20+u$ but $C_4(u)<20+u$; all $42$ cases die.
+\item[$m=2$:] five families.  Forest ($b=0$): reset bounds force templates
+  $T_0,T_1,T_2$ whose joins leave $\le2$ compatible base rows and no payload
+  ($r{=}2$: no cover of $8$ missing classes).  One/two-mark: weighted searches
+  $\Phi(c,w,x)$ give $k>$ capacity.  Planar/genus-one: two-trail resp.\
+  one-trail $B$-bounds $<k$.
+\item[$m=3$:] forest ($b=0$): equality templates pair up only at $r=4,7$
+  ($4$ and $19$ pairs), all failing the missing-block payload; one-mark: a
+  $\Phi$-bound $<k$.
+\item[$m=4$:] here $\tau=1$; the sole numerical skeleton
+  \code{5553553552552553553555} (two normalized one-trail realizations) admits
+  no length-four loop in its $23$ gaps, and at $r=6$ no six-block payload covers
+  its $24$ missing classes.
+\end{itemize}
+For a $b>0$ family the bridge trichotomy is dispatched uniformly: kind~(i) by
+the marked capacity at budget $u$; kind~(ii) by the same at $u-1$; kind~(iii)
+by the unmarked capacity---which, when $a=0$, is exactly the already-excluded
+forest family of the same $m$.  Every one of the $152$ cases is empty, so no
+frontier cover exists; unwinding \S\ref{sec:cover}--\ref{sec:defect},
+\[
+  s(6)\ge872 .
+\]
+
+\section{The upper bound}\label{sec:upper}
+
+An explicit $872$-symbol word $W$ (in the full write-up and the Lean sources)
+has $867$ length-six windows, of which exactly $720$ are permutations (pairwise
+distinct); so all $720$ permutations occur and $s(6)\le872$.  This is checked by
+direct scan.
+
+\section{The finite claims, itemized}\label{sec:finite}
+
+The load-bearing finite content is the following assertions, each a decidable
+statement discharged by \code{native\_decide} in the module named.  (Smaller
+finite facts---successor and orbit-cardinality identities used in the
+reduction---are also native-evaluated; see Section~\ref{sec:audit}.)  None is a
+SAT/ILP infeasibility oracle; all are direct exhaustions over the fixed
+$3600$-row pool (or small products of it).
+
+\begin{enumerate}
+\item The endpoint table \eqref{sec:coarsen}, the loop fact, and $\GG^4=\mathrm{id}$ with the ``$\le4$ consecutive full rows'' rule. \hfill\lean{Rows}
+\item The capacity table $c(X,H)$ (each entry realized; the $+1$ query empty) and the values of $B$, $C_4$. \hfill\lean{Capacity}, \lean{CapacityChecks}
+\item The weighted marked-row caps $\Phi(c,w,x)$ ($c+w\le15$) and the two-mark caps. \hfill\lean{Capacity}
+\item $m=2$: the histograms at $r=0,1,2$; the template joins; the two-block payload over the $16$ covers. \hfill\lean{SharpSlices}
+\item $m=3$: the equality-trail counts, the surviving pairs at $r=4,7$, and the payload refutation. \hfill\lean{SharpSlices}
+\item $m=4$: the two skeleton trails, loop-insertion emptiness, six-block payload emptiness. \hfill\lean{SharpSlices}
+\item The $115$/$55$ profile counts, the $21$ families, and the $152$-case cover. \hfill\lean{Frontier}, \lean{Registry}
+\item The witness: length $872$; among its $867$ windows exactly $720$ are permutations, pairwise distinct (so all $720$ occur). \hfill\lean{Witness}
+\end{enumerate}
+
+The search-completeness proofs (that these exhaustions really cover the row
+spaces the argument invokes) are Lean theorems, not just the numeric outputs;
+this, with the bridge's relaxation property, is what makes an empty search a
+valid exclusion.
+
+\section{What to audit, and how}\label{sec:audit}
+
+\noindent\textbf{Trust model.}
+\code{Superperm6.main\_theorem} is a hypothesis-free Lean~4 theorem over
+\code{mathlib}.  The development has no \code{sorry} and declares no axioms of
+its own; \code{main\_theorem} depends only on \code{mathlib}'s three standard
+axioms (\code{propext}, \code{Classical.choice}, \code{Quot.sound}) and the
+per-theorem evaluation axioms that \code{native\_decide} emits when it compiles
+and runs a finite decision procedure.  The deductive composition---how the
+lemmas combine into the theorem---is kernel-checked; but evaluator trust enters
+throughout, not only in Section~\ref{sec:finite}'s large searches: the reduction
+of \S\ref{sec:cover}--\ref{sec:coarsen} also leans on \code{native\_decide} for
+small finite facts (successor classifications, orbit and block cardinalities,
+endpoint-map identities).  All such uses are exposed per-theorem by
+\code{AxiomAudit.lean}.  To reproduce: \code{lake build}, then
+\code{lake env lean AxiomAudit.lean}, then grep for \code{sorry}.
+
+\smallskip
+\noindent\textbf{Where to probe first.}  A skeptical reader's time is best
+spent on three questions, each a specific, small target:
+\begin{enumerate}
+\item \emph{Does the encoding faithfully model superpermutations?}  This is
+  Lemma~\ref{lem:path}, a two-directional statement; the delicate direction
+  handles repeated factors (\lean{Path.word\_of\_hamiltonian\_route} and the
+  chosen-start injectivity lemmas).
+\item \emph{Is the genus step right?}  Lemma~\ref{lem:genus} is classical; the
+  content is its \emph{application}---that $\cyc_U(\FF),\cyc_U(A)$ are $M$ and
+  $120+u$ and that this yields \eqref{eq:defect} and the $21$ families
+  (\lean{runStartPerm\_cycleCount}, \lean{Structural.*},
+  \lean{valid\_family\_count}).
+\item \emph{Is each search a genuine relaxation?}  This is Lemma~\ref{lem:bridge}
+  and its trichotomy (\lean{coarsen\_bridge\_cases}), together
+  with the search-completeness theorems referenced in \S\ref{sec:finite}.
+\end{enumerate}
+
+\smallskip
+\noindent\textbf{Claim-to-Lean map.}
+
+\begin{center}\small
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{@{}l l@{}}
+\toprule
+Claim & Lean theorem (file : name)\\
+\midrule
+Path formulation (Lem.~\ref{lem:path}) & \lean{Path : word\_of\_hamiltonian\_route}; \lean{exact\_path\_formulation}\\
+Normalization (Lem.~\ref{lem:norm}) & \lean{Normalization : exists\_normalized\_route}\\
+Cheap-cover counts, \eqref{eq:rqp} & \lean{Structural : routeStructuralCounts\_of\_weight\_at\_most\_865}\\
+Orbit inequality (Lem.~\ref{lem:orbit}) & \lean{Orbit}, \lean{GraphRank}\\
+First-return $A$, $\cyc(A)=120+u$ & \lean{FirstReturn : runStartPerm, runStartPerm\_cycleCount}\\
+Genus formula (Lem.~\ref{lem:genus}) & \lean{Euler : permutationMapEulerFormula}\\
+Defect eq.\ \eqref{eq:defect}, $21$/$152$ & \lean{Structural}; \lean{Registry : valid\_family\_count, registry\_case\_count}\\
+Bridge trichotomy (Lem.~\ref{lem:bridge}) & \lean{CoarsenBridge : coarsen\_bridge\_cases}\\
+Capacities $B,C_4,\Phi$ & \lean{Capacity}, \lean{CapacityChecks}\\
+Sharp $m=2,3,4$ searches & \lean{SharpSlices}\\
+$m=0$ / positive-$m$ elimination & \lean{M0Bridge : m0CoverBridge}; \lean{PositiveM : positiveMElimination}\\
+Lower bound closed & \lean{LowerBoundBoundary : no\_realized\_registry\_candidate}\\
+Upper bound & \lean{Witness : verified\_upper\_bound}\\
+$s(6)=872$ & \lean{Main : main\_theorem}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{thebibliography}{9}
+\small
+\bibitem{Houston} R.~Houston, \emph{Tackling the minimal superpermutation
+problem}, arXiv:1408.5108 (2014).
+\bibitem{HPV} Anonymous, R.~Houston, J.~Pantone, V.~Vatter, \emph{A lower bound
+on the length of the shortest superpattern}, OEIS A180632 (2018).
+\bibitem{EV} M.~Engen, V.~Vatter, \emph{Containing all permutations}, Amer.\
+Math.\ Monthly \textbf{128} (2021), 4--24.
+\bibitem{Jacques} A.~Jacques, \emph{Sur le genre d'une paire de substitutions},
+C.~R.\ Acad.\ Sci.\ Paris \textbf{267} (1968), 625--627.
+\bibitem{LZ} S.~Lando, A.~Zvonkin, \emph{Graphs on Surfaces and Their
+Applications}, Springer, 2004, \S1.3.
+\bibitem{Lean} L.~de Moura, S.~Ullrich, \emph{The Lean 4 theorem prover},
+CADE~28 (2021); the \emph{mathlib} library, CPP~2020.
+\end{thebibliography}
+
+\end{document}

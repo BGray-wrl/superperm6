@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "If you use this proof or its computational supplement, please cite the accompanying paper."
+title: "The Exact Length of a Shortest Superpermutation on Six Symbols"
+type: article
+authors:
+  - family-names: Grayzel
+    given-names: Benjamin
+date-released: 2026-07-19
+version: 1.0.0
+keywords:
+  - superpermutation
+  - shortest common superstring
+  - computer-assisted proof

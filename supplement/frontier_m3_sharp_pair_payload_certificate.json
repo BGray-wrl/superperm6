@@ -1,0 +1,989 @@
+{
+  "component_bound_0_to_15": [
+    4,
+    5,
+    7,
+    8,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    19,
+    20,
+    22,
+    23
+  ],
+  "format": "frontier-m3-sharp-pair-payload-certificate-v1",
+  "normalized_template_counts_0_to_15": [
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    0,
+    2,
+    2,
+    20,
+    28,
+    10,
+    4,
+    0,
+    2,
+    0
+  ],
+  "r8_to_r15_evidence": "strict extended reset-capacity inequality",
+  "rows_r0_to_r7": [
+    {
+      "components": 27,
+      "disjoint_base_pairs": 0,
+      "eliminated": true,
+      "holes": 15,
+      "ordered_split_records": [
+        {
+          "disjoint_base_pairs": 0,
+          "left_holes": 0,
+          "pair_checks": 0,
+          "right_holes": 15
+        },
+        {
+          "disjoint_base_pairs": 0,
+          "left_holes": 1,
+          "pair_checks": 0,
+          "right_holes": 14
+        },
+        {
+          "disjoint_base_pairs": 0,
+          "left_holes": 2,
+          "pair_checks": 0,
+          "right_holes": 13
+        },
+        {
+          "disjoint_base_pairs": 0,
+          "left_holes": 3,
+          "pair_checks": 0,
+          "right_holes": 12
+        },
+        {
+          "disjoint_base_pairs": 0,
+          "left_holes": 4,
+          "pair_checks": 7200,
+          "right_holes": 11
+        },
+        {
+          "disjoint_base_pairs": 0,
+          "left_holes": 5,
+          "pair_checks": 0,
+          "right_holes": 10
+        },
+        {
+          "disjoint_base_pairs": 0,
+          "left_holes": 6,
+          "pair_checks": 0,
+          "right_holes": 9
+        },
+        {
+          "disjoint_base_pairs": 0,
+          "left_holes": 7,
+          "pair_checks": 2880,
+          "right_holes": 8
+        },
+        {
+          "disjoint_base_pairs": 0,
+          "left_holes": 8,
+          "pair_checks": 2880,
+          "right_holes": 7
+        },
+        {
+          "disjoint_base_pairs": 0,
+          "left_holes": 9,
+          "pair_checks": 0,
+          "right_holes": 6
+        },
+        {
+          "disjoint_base_pairs": 0,
+          "left_holes": 10,
+          "pair_checks": 0,
+          "right_holes": 5
+        },
+        {
+          "disjoint_base_pairs": 0,
+          "left_holes": 11,
+          "pair_checks": 7200,
+          "right_holes": 4
+        },
+        {
+          "disjoint_base_pairs": 0,
+          "left_holes": 12,
+          "pair_checks": 0,
+          "right_holes": 3
+        },
+        {
+          "disjoint_base_pairs": 0,
+          "left_holes": 13,
+          "pair_checks": 0,
+          "right_holes": 2
+        },
+        {
+          "disjoint_base_pairs": 0,
+          "left_holes": 14,
+          "pair_checks": 0,
+          "right_holes": 1
+        },
+        {
+          "disjoint_base_pairs": 0,
+          "left_holes": 15,
+          "pair_checks": 0,
+          "right_holes": 0
+        }
+      ],
+      "pair_checks": 20160,
+      "payload_records": [],
+      "payload_solutions": 0,
+      "r": 0
+    },
+    {
+      "components": 26,
+      "disjoint_base_pairs": 0,
+      "eliminated": true,
+      "holes": 14,
+      "ordered_split_records": [
+        {
+          "disjoint_base_pairs": 0,
+          "left_holes": 0,
+          "pair_checks": 1440,
+          "right_holes": 14
+        },
+        {
+          "disjoint_base_pairs": 0,
+          "left_holes": 2,
+          "pair_checks": 2880,
+          "right_holes": 12
+        },
+        {
+          "disjoint_base_pairs": 0,
+          "left_holes": 4,
+          "pair_checks": 20160,
+          "right_holes": 10
+        },
+        {
+          "disjoint_base_pairs": 0,
+          "left_holes": 5,
+          "pair_checks": 0,
+          "right_holes": 9
+        },
+        {
+          "disjoint_base_pairs": 0,
+          "left_holes": 6,
+          "pair_checks": 0,
+          "right_holes": 8
+        },
+        {
+          "disjoint_base_pairs": 0,
+          "left_holes": 7,
+          "pair_checks": 2880,
+          "right_holes": 7
+        },
+        {
+          "disjoint_base_pairs": 0,
+          "left_holes": 8,
+          "pair_checks": 0,
+          "right_holes": 6
+        },
+        {
+          "disjoint_base_pairs": 0,
+          "left_holes": 9,
+          "pair_checks": 0,
+          "right_holes": 5
+        },
+        {
+          "disjoint_base_pairs": 0,
+          "left_holes": 10,
+          "pair_checks": 20160,
+          "right_holes": 4
+        },
+        {
+          "disjoint_base_pairs": 0,
+          "left_holes": 12,
+          "pair_checks": 2880,
+          "right_holes": 2
+        },
+        {
+          "disjoint_base_pairs": 0,
+          "left_holes": 14,
+          "pair_checks": 1440,
+          "right_holes": 0
+        }
+      ],
+      "pair_checks": 51840,
+      "payload_records": [],
+      "payload_solutions": 0,
+      "r": 1
+    },
+    {
+      "components": 25,
+      "disjoint_base_pairs": 0,
+      "eliminated": true,
+      "holes": 13,
+      "ordered_split_records": [
+        {
+          "disjoint_base_pairs": 0,
+          "left_holes": 4,
+          "pair_checks": 14400,
+          "right_holes": 9
+        },
+        {
+          "disjoint_base_pairs": 0,
+          "left_holes": 5,
+          "pair_checks": 0,
+          "right_holes": 8
+        },
+        {
+          "disjoint_base_pairs": 0,
+          "left_holes": 6,
+          "pair_checks": 0,
+          "right_holes": 7
+        },
+        {
+          "disjoint_base_pairs": 0,
+          "left_holes": 7,
+          "pair_checks": 0,
+          "right_holes": 6
+        },
+        {
+          "disjoint_base_pairs": 0,
+          "left_holes": 8,
+          "pair_checks": 0,
+          "right_holes": 5
+        },
+        {
+          "disjoint_base_pairs": 0,
+          "left_holes": 9,
+          "pair_checks": 14400,
+          "right_holes": 4
+        }
+      ],
+      "pair_checks": 28800,
+      "payload_records": [],
+      "payload_solutions": 0,
+      "r": 2
+    },
+    {
+      "components": 24,
+      "disjoint_base_pairs": 0,
+      "eliminated": true,
+      "holes": 12,
+      "ordered_split_records": [
+        {
+          "disjoint_base_pairs": 0,
+          "left_holes": 4,
+          "pair_checks": 1440,
+          "right_holes": 8
+        },
+        {
+          "disjoint_base_pairs": 0,
+          "left_holes": 5,
+          "pair_checks": 0,
+          "right_holes": 7
+        },
+        {
+          "disjoint_base_pairs": 0,
+          "left_holes": 6,
+          "pair_checks": 0,
+          "right_holes": 6
+        },
+        {
+          "disjoint_base_pairs": 0,
+          "left_holes": 7,
+          "pair_checks": 0,
+          "right_holes": 5
+        },
+        {
+          "disjoint_base_pairs": 0,
+          "left_holes": 8,
+          "pair_checks": 1440,
+          "right_holes": 4
+        }
+      ],
+      "pair_checks": 2880,
+      "payload_records": [],
+      "payload_solutions": 0,
+      "r": 3
+    },
+    {
+      "components": 23,
+      "disjoint_base_pairs": 4,
+      "eliminated": true,
+      "holes": 11,
+      "ordered_split_records": [
+        {
+          "disjoint_base_pairs": 2,
+          "left_holes": 4,
+          "pair_checks": 1440,
+          "right_holes": 7
+        },
+        {
+          "disjoint_base_pairs": 0,
+          "left_holes": 5,
+          "pair_checks": 0,
+          "right_holes": 6
+        },
+        {
+          "disjoint_base_pairs": 0,
+          "left_holes": 6,
+          "pair_checks": 0,
+          "right_holes": 5
+        },
+        {
+          "disjoint_base_pairs": 2,
+          "left_holes": 7,
+          "pair_checks": 1440,
+          "right_holes": 4
+        }
+      ],
+      "pair_checks": 2880,
+      "payload_records": [
+        {
+          "base_block_mask_hex": "000000000000001145005145005145005145",
+          "hidden_block_cover": {
+            "candidate_blocks_meeting_missing_classes": 62,
+            "candidate_missing_incidence_histogram": {
+              "1": 43,
+              "2": 17,
+              "3": 1,
+              "5": 1
+            },
+            "failed_states": 0,
+            "found": false,
+            "nodes": 1
+          },
+          "left_holes": 4,
+          "missing_class_mask_hex": "80000c82c000000012028000280860",
+          "right_holes": 7
+        },
+        {
+          "base_block_mask_hex": "000000000000005145005145005145005105",
+          "hidden_block_cover": {
+            "candidate_blocks_meeting_missing_classes": 62,
+            "candidate_missing_incidence_histogram": {
+              "1": 43,
+              "2": 17,
+              "3": 1,
+              "5": 1
+            },
+            "failed_states": 0,
+            "found": false,
+            "nodes": 1
+          },
+          "left_holes": 4,
+          "missing_class_mask_hex": "80000441400002c0000280001804e0",
+          "right_holes": 7
+        },
+        {
+          "base_block_mask_hex": "000000000000005145005145005144005145",
+          "hidden_block_cover": {
+            "candidate_blocks_meeting_missing_classes": 62,
+            "candidate_missing_incidence_histogram": {
+              "1": 43,
+              "2": 17,
+              "3": 1,
+              "5": 1
+            },
+            "failed_states": 0,
+            "found": false,
+            "nodes": 1
+          },
+          "left_holes": 7,
+          "missing_class_mask_hex": "200044000300000012068013080060",
+          "right_holes": 4
+        },
+        {
+          "base_block_mask_hex": "000000000000005045005145005145005145",
+          "hidden_block_cover": {
+            "candidate_blocks_meeting_missing_classes": 62,
+            "candidate_missing_incidence_histogram": {
+              "1": 43,
+              "2": 17,
+              "3": 1,
+              "5": 1
+            },
+            "failed_states": 0,
+            "found": false,
+            "nodes": 1
+          },
+          "left_holes": 7,
+          "missing_class_mask_hex": "20c002200b0030c003000000080020",
+          "right_holes": 4
+        }
+      ],
+      "payload_solutions": 0,
+      "r": 4
+    },
+    {
+      "components": 22,
+      "disjoint_base_pairs": 0,
+      "eliminated": true,
+      "holes": 10,
+      "ordered_split_records": [
+        {
+          "disjoint_base_pairs": 0,
+          "left_holes": 4,
+          "pair_checks": 0,
+          "right_holes": 6
+        },
+        {
+          "disjoint_base_pairs": 0,
+          "left_holes": 5,
+          "pair_checks": 0,
+          "right_holes": 5
+        },
+        {
+          "disjoint_base_pairs": 0,
+          "left_holes": 6,
+          "pair_checks": 0,
+          "right_holes": 4
+        }
+      ],
+      "pair_checks": 0,
+      "payload_records": [],
+      "payload_solutions": 0,
+      "r": 5
+    },
+    {
+      "components": 21,
+      "disjoint_base_pairs": 0,
+      "eliminated": true,
+      "holes": 9,
+      "ordered_split_records": [
+        {
+          "disjoint_base_pairs": 0,
+          "left_holes": 4,
+          "pair_checks": 0,
+          "right_holes": 5
+        },
+        {
+          "disjoint_base_pairs": 0,
+          "left_holes": 5,
+          "pair_checks": 0,
+          "right_holes": 4
+        }
+      ],
+      "pair_checks": 0,
+      "payload_records": [],
+      "payload_solutions": 0,
+      "r": 6
+    },
+    {
+      "components": 20,
+      "disjoint_base_pairs": 19,
+      "eliminated": true,
+      "holes": 8,
+      "ordered_split_records": [
+        {
+          "disjoint_base_pairs": 19,
+          "left_holes": 4,
+          "pair_checks": 720,
+          "right_holes": 4
+        }
+      ],
+      "pair_checks": 720,
+      "payload_records": [
+        {
+          "base_block_mask_hex": "000000000000004105005144005144005145",
+          "hidden_block_cover": {
+            "candidate_blocks_meeting_missing_classes": 88,
+            "candidate_missing_incidence_histogram": {
+              "1": 44,
+              "2": 28,
+              "3": 8,
+              "4": 4,
+              "5": 4
+            },
+            "failed_states": 5,
+            "found": false,
+            "nodes": 369
+          },
+          "left_holes": 4,
+          "missing_class_mask_hex": "5010405134c0068013068013280820",
+          "right_holes": 4
+        },
+        {
+          "base_block_mask_hex": "000000004004000101140490005144101485",
+          "hidden_block_cover": {
+            "candidate_blocks_meeting_missing_classes": 96,
+            "candidate_missing_incidence_histogram": {
+              "1": 56,
+              "2": 28,
+              "3": 4,
+              "4": 4,
+              "5": 4
+            },
+            "failed_states": 5,
+            "found": false,
+            "nodes": 401
+          },
+          "left_holes": 4,
+          "missing_class_mask_hex": "5130405014c0a01007068013088220",
+          "right_holes": 4
+        },
+        {
+          "base_block_mask_hex": "000000000000005105001145005144005045",
+          "hidden_block_cover": {
+            "candidate_blocks_meeting_missing_classes": 84,
+            "candidate_missing_incidence_histogram": {
+              "1": 40,
+              "2": 28,
+              "3": 8,
+              "5": 8
+            },
+            "failed_states": 7,
+            "found": false,
+            "nodes": 498
+          },
+          "left_holes": 4,
+          "missing_class_mask_hex": "1200485104c082c012068013280b20",
+          "right_holes": 4
+        },
+        {
+          "base_block_mask_hex": "000000808000828101a20a00005144001005",
+          "hidden_block_cover": {
+            "candidate_blocks_meeting_missing_classes": 92,
+            "candidate_missing_incidence_histogram": {
+              "1": 50,
+              "2": 28,
+              "3": 8,
+              "5": 6
+            },
+            "failed_states": 3,
+            "found": false,
+            "nodes": 257
+          },
+          "left_holes": 4,
+          "missing_class_mask_hex": "1320481024c814d004068013280120",
+          "right_holes": 4
+        },
+        {
+          "base_block_mask_hex": "000000005004000101040492005144101085",
+          "hidden_block_cover": {
+            "candidate_blocks_meeting_missing_classes": 92,
+            "candidate_missing_incidence_histogram": {
+              "1": 50,
+              "2": 28,
+              "3": 8,
+              "5": 6
+            },
+            "failed_states": 4,
+            "found": false,
+            "nodes": 328
+          },
+          "left_holes": 4,
+          "missing_class_mask_hex": "5100401204c8b20005068013088e20",
+          "right_holes": 4
+        },
+        {
+          "base_block_mask_hex": "000000828000808101828a00005144001005",
+          "hidden_block_cover": {
+            "candidate_blocks_meeting_missing_classes": 92,
+            "candidate_missing_incidence_histogram": {
+              "1": 52,
+              "2": 20,
+              "3": 16,
+              "5": 4
+            },
+            "failed_states": 3,
+            "found": false,
+            "nodes": 245
+          },
+          "left_holes": 4,
+          "missing_class_mask_hex": "1020481324c8345010068013088420",
+          "right_holes": 4
+        },
+        {
+          "base_block_mask_hex": "000000000000004145004140005145005145",
+          "hidden_block_cover": {
+            "candidate_blocks_meeting_missing_classes": 76,
+            "candidate_missing_incidence_histogram": {
+              "1": 32,
+              "2": 24,
+              "3": 8,
+              "4": 4,
+              "5": 8
+            },
+            "failed_states": 18,
+            "found": false,
+            "nodes": 1132
+          },
+          "left_holes": 4,
+          "missing_class_mask_hex": "433000413000cd303f028000080320",
+          "right_holes": 4
+        },
+        {
+          "base_block_mask_hex": "000000000000005105005145005144005005",
+          "hidden_block_cover": {
+            "candidate_blocks_meeting_missing_classes": 88,
+            "candidate_missing_incidence_histogram": {
+              "1": 48,
+              "2": 22,
+              "3": 8,
+              "4": 6,
+              "5": 4
+            },
+            "failed_states": 3,
+            "found": false,
+            "nodes": 230
+          },
+          "left_holes": 4,
+          "missing_class_mask_hex": "90004c5144c0000000068013380fe0",
+          "right_holes": 4
+        },
+        {
+          "base_block_mask_hex": "000000005004000101140492005144101005",
+          "hidden_block_cover": {
+            "candidate_blocks_meeting_missing_classes": 92,
+            "candidate_missing_incidence_histogram": {
+              "1": 50,
+              "2": 28,
+              "3": 6,
+              "4": 4,
+              "5": 4
+            },
+            "failed_states": 3,
+            "found": false,
+            "nodes": 240
+          },
+          "left_holes": 4,
+          "missing_class_mask_hex": "5140409004cc00000006801308cfe0",
+          "right_holes": 4
+        },
+        {
+          "base_block_mask_hex": "000000000000000105005145005144005145",
+          "hidden_block_cover": {
+            "candidate_blocks_meeting_missing_classes": 88,
+            "candidate_missing_incidence_histogram": {
+              "1": 44,
+              "2": 26,
+              "3": 12,
+              "4": 2,
+              "5": 4
+            },
+            "failed_states": 4,
+            "found": false,
+            "nodes": 310
+          },
+          "left_holes": 4,
+          "missing_class_mask_hex": "d00044d3f4c0000000068013280860",
+          "right_holes": 4
+        },
+        {
+          "base_block_mask_hex": "000000828000800101a28a00005144001005",
+          "hidden_block_cover": {
+            "candidate_blocks_meeting_missing_classes": 92,
+            "candidate_missing_incidence_histogram": {
+              "1": 49,
+              "2": 27,
+              "3": 11,
+              "4": 1,
+              "5": 4
+            },
+            "failed_states": 4,
+            "found": false,
+            "nodes": 321
+          },
+          "left_holes": 4,
+          "missing_class_mask_hex": "10a04813f4cc00000006801318c020",
+          "right_holes": 4
+        },
+        {
+          "base_block_mask_hex": "000000000004000101140492005144101485",
+          "hidden_block_cover": {
+            "candidate_blocks_meeting_missing_classes": 92,
+            "candidate_missing_incidence_histogram": {
+              "1": 49,
+              "2": 27,
+              "3": 11,
+              "4": 1,
+              "5": 4
+            },
+            "failed_states": 3,
+            "found": false,
+            "nodes": 241
+          },
+          "left_holes": 4,
+          "missing_class_mask_hex": "d3f040d004c40000000680130882a0",
+          "right_holes": 4
+        },
+        {
+          "base_block_mask_hex": "000000800000828101a28a00005144001005",
+          "hidden_block_cover": {
+            "candidate_blocks_meeting_missing_classes": 92,
+            "candidate_missing_incidence_histogram": {
+              "1": 50,
+              "2": 26,
+              "3": 10,
+              "4": 2,
+              "5": 4
+            },
+            "failed_states": 4,
+            "found": false,
+            "nodes": 322
+          },
+          "left_holes": 4,
+          "missing_class_mask_hex": "13f04c10a4c8000000068013384020",
+          "right_holes": 4
+        },
+        {
+          "base_block_mask_hex": "000000000000001105001145005144005145",
+          "hidden_block_cover": {
+            "candidate_blocks_meeting_missing_classes": 88,
+            "candidate_missing_incidence_histogram": {
+              "1": 48,
+              "2": 22,
+              "3": 8,
+              "4": 6,
+              "5": 4
+            },
+            "failed_states": 3,
+            "found": false,
+            "nodes": 234
+          },
+          "left_holes": 4,
+          "missing_class_mask_hex": "92004492c4c082c012068013080060",
+          "right_holes": 4
+        },
+        {
+          "base_block_mask_hex": "000000001004000101040492005144101485",
+          "hidden_block_cover": {
+            "candidate_blocks_meeting_missing_classes": 92,
+            "candidate_missing_incidence_histogram": {
+              "1": 50,
+              "2": 28,
+              "3": 6,
+              "4": 4,
+              "5": 4
+            },
+            "failed_states": 2,
+            "found": false,
+            "nodes": 174
+          },
+          "left_holes": 4,
+          "missing_class_mask_hex": "92c0409204c4b200050680130800a0",
+          "right_holes": 4
+        },
+        {
+          "base_block_mask_hex": "000000000000005105005144005144005105",
+          "hidden_block_cover": {
+            "candidate_blocks_meeting_missing_classes": 88,
+            "candidate_missing_incidence_histogram": {
+              "1": 44,
+              "2": 26,
+              "3": 12,
+              "4": 2,
+              "5": 4
+            },
+            "failed_states": 5,
+            "found": false,
+            "nodes": 375
+          },
+          "left_holes": 4,
+          "missing_class_mask_hex": "9010441044c00680130680131804e0",
+          "right_holes": 4
+        },
+        {
+          "base_block_mask_hex": "000000820000828101828a00005144001005",
+          "hidden_block_cover": {
+            "candidate_blocks_meeting_missing_classes": 92,
+            "candidate_missing_incidence_histogram": {
+              "1": 49,
+              "2": 27,
+              "3": 11,
+              "4": 1,
+              "5": 4
+            },
+            "failed_states": 3,
+            "found": false,
+            "nodes": 240
+          },
+          "left_holes": 4,
+          "missing_class_mask_hex": "10d0441084c0345010068013184420",
+          "right_holes": 4
+        },
+        {
+          "base_block_mask_hex": "000000005004000101140490005144101405",
+          "hidden_block_cover": {
+            "candidate_blocks_meeting_missing_classes": 92,
+            "candidate_missing_incidence_histogram": {
+              "1": 49,
+              "2": 27,
+              "3": 11,
+              "4": 1,
+              "5": 4
+            },
+            "failed_states": 4,
+            "found": false,
+            "nodes": 311
+          },
+          "left_holes": 4,
+          "missing_class_mask_hex": "1040409014c4a010070680130841e0",
+          "right_holes": 4
+        },
+        {
+          "base_block_mask_hex": "000000828000820101a20a00005144001005",
+          "hidden_block_cover": {
+            "candidate_blocks_meeting_missing_classes": 92,
+            "candidate_missing_incidence_histogram": {
+              "1": 50,
+              "2": 26,
+              "3": 10,
+              "4": 2,
+              "5": 4
+            },
+            "failed_states": 2,
+            "found": false,
+            "nodes": 175
+          },
+          "left_holes": 4,
+          "missing_class_mask_hex": "10804010d4c414d004068013184120",
+          "right_holes": 4
+        }
+      ],
+      "payload_solutions": 0,
+      "r": 7
+    }
+  ],
+  "solutions": 0,
+  "source_sha256": "ce98f00118e0101e732826f87dcf353c141c75f9c1ffbdd185848427fcda0375",
+  "template_stats": [
+    {
+      "components": 4,
+      "failed_states": 0,
+      "holes": 0,
+      "nodes": 4,
+      "normalized_trails": 1,
+      "total_length": 20
+    },
+    {
+      "components": 5,
+      "failed_states": 11,
+      "holes": 1,
+      "nodes": 11,
+      "normalized_trails": 0,
+      "total_length": 24
+    },
+    {
+      "components": 7,
+      "failed_states": 34,
+      "holes": 2,
+      "nodes": 43,
+      "normalized_trails": 1,
+      "total_length": 33
+    },
+    {
+      "components": 8,
+      "failed_states": 130,
+      "holes": 3,
+      "nodes": 139,
+      "normalized_trails": 0,
+      "total_length": 37
+    },
+    {
+      "components": 10,
+      "failed_states": 410,
+      "holes": 4,
+      "nodes": 471,
+      "normalized_trails": 1,
+      "total_length": 46
+    },
+    {
+      "components": 11,
+      "failed_states": 1367,
+      "holes": 5,
+      "nodes": 1519,
+      "normalized_trails": 0,
+      "total_length": 50
+    },
+    {
+      "components": 12,
+      "failed_states": 4210,
+      "holes": 6,
+      "nodes": 4730,
+      "normalized_trails": 0,
+      "total_length": 54
+    },
+    {
+      "components": 13,
+      "failed_states": 12440,
+      "holes": 7,
+      "nodes": 14097,
+      "normalized_trails": 2,
+      "total_length": 58
+    },
+    {
+      "components": 14,
+      "failed_states": 36773,
+      "holes": 8,
+      "nodes": 41911,
+      "normalized_trails": 2,
+      "total_length": 62
+    },
+    {
+      "components": 15,
+      "failed_states": 105581,
+      "holes": 9,
+      "nodes": 120908,
+      "normalized_trails": 20,
+      "total_length": 66
+    },
+    {
+      "components": 16,
+      "failed_states": 297198,
+      "holes": 10,
+      "nodes": 341920,
+      "normalized_trails": 28,
+      "total_length": 70
+    },
+    {
+      "components": 17,
+      "failed_states": 819646,
+      "holes": 11,
+      "nodes": 945582,
+      "normalized_trails": 10,
+      "total_length": 74
+    },
+    {
+      "components": 19,
+      "failed_states": 2214599,
+      "holes": 12,
+      "nodes": 2566408,
+      "normalized_trails": 4,
+      "total_length": 83
+    },
+    {
+      "components": 20,
+      "failed_states": 5862063,
+      "holes": 13,
+      "nodes": 6823252,
+      "normalized_trails": 0,
+      "total_length": 87
+    },
+    {
+      "components": 22,
+      "failed_states": 15235409,
+      "holes": 14,
+      "nodes": 17808292,
+      "normalized_trails": 2,
+      "total_length": 96
+    },
+    {
+      "components": 23,
+      "failed_states": 38881817,
+      "holes": 15,
+      "nodes": 45628887,
+      "normalized_trails": 0,
+      "total_length": 100
+    }
+  ]
+}

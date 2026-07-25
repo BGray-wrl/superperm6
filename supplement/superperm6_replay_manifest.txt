@@ -1,0 +1,46 @@
+# Exact 40-file runtime closure for:
+#   python3 -B verify_superperm6_solution.py
+# External dependency: ortools==9.15.6755 (replayed with Python 3.9.6)
+
+verify_superperm6_solution.py
+superperm6_872_clean.txt
+verify_superperm6_872_clean.py
+audit_m0_frontier_surgery.py
+audit_f_blocks.py
+verify_reset_phase_capacity.py
+verify_m1_low_hole_capacity.py
+verify_frontier_m2_r0_templates.py
+verify_frontier_m2_r12_joined_templates.py
+verify_frontier_m2_b1_weighted_phase.py
+verify_frontier_m2_b2_two_defect_phase.py
+verify_m2_topological_cotree_bounds.py
+verify_frontier_m3_sharp_pair_payload.py
+verify_frontier_m3_b1_weighted_phase.py
+verify_frontier_m4_r6_hidden_block.py
+verify_frontier_registry.py
+
+construction_q25.py
+m0_capped_frontier_cut.py
+q26_exact_cover_cpsat.py
+equality_868_path_sat.py
+exact_path_sat.py
+verify_reset_phase_lemma.py
+frontier_tuple_registry.py
+capped3_profile_registry.py
+m1_low_hole_capacity.py
+reset_phase_capacity_dp.py
+frontier_m1_three_defect_phase.py
+frontier_m2_b1_weighted_phase.py
+frontier_m2_b2_two_defect_phase.py
+frontier_m3_b1_weighted_phase.py
+
+reset_phase_capacity_certificate.json
+m1_low_hole_capacity_certificate.json
+frontier_m1_three_defect_phase_certificate.json
+frontier_m2_r0_template_certificate.json
+frontier_m2_r12_joined_template_certificate.json
+frontier_m2_b1_weighted_phase_certificate.json
+frontier_m2_b2_two_defect_phase_certificate.json
+frontier_m3_sharp_pair_payload_certificate.json
+frontier_m3_b1_weighted_phase_certificate.json
+frontier_m4_r6_hidden_block_certificate.json

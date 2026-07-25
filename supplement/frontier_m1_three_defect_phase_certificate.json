@@ -1,0 +1,186 @@
+{
+  "dependencies": {
+    "b1_certificate": {
+      "path": "frontier_m2_b1_weighted_phase_certificate.json",
+      "separate_trail_endpoint_cases": {
+        "1,2,1": {
+          "key": [
+            1,
+            2,
+            1
+          ],
+          "maximum_full_rows": 6,
+          "normalized_trails": 4,
+          "omission_offsets": [
+            {
+              "omitted_count": 1,
+              "omitted_start": 0,
+              "special_length": 5,
+              "trails": 2
+            },
+            {
+              "omitted_count": 1,
+              "omitted_start": 4,
+              "special_length": 5,
+              "trails": 2
+            }
+          ],
+          "sharp_configurations": 4
+        },
+        "1,4,2": {
+          "key": [
+            1,
+            4,
+            2
+          ],
+          "maximum_full_rows": 8,
+          "normalized_trails": 4,
+          "omission_offsets": [
+            {
+              "omitted_count": 1,
+              "omitted_start": 0,
+              "special_length": 5,
+              "trails": 2
+            },
+            {
+              "omitted_count": 1,
+              "omitted_start": 4,
+              "special_length": 5,
+              "trails": 2
+            }
+          ],
+          "sharp_configurations": 4
+        }
+      },
+      "sha256": "a3c1dac92b65b14574170cf85bc98b6dd2737909165040d957cdc89cdcbc2c6a"
+    },
+    "b2_certificate_path": "frontier_m2_b2_two_defect_phase_certificate.json",
+    "b2_certificate_sha256": "ce216974ee5646ae6392f2ae44c543176da6b82740caee2655e30501b5a967e2"
+  },
+  "format": "frontier-m1-three-defect-phase-certificate-v1",
+  "four_trail_ordinary_convolution_0_to_5": [
+    16,
+    17,
+    19,
+    20,
+    22,
+    23
+  ],
+  "m1_required_components_0_to_5": [
+    20,
+    21,
+    22,
+    23,
+    24,
+    25
+  ],
+  "one_gap_one_trail_upper_1_to_5": [
+    4,
+    5,
+    8,
+    9,
+    11
+  ],
+  "ordinary_component_bound_0_to_5": [
+    4,
+    5,
+    7,
+    8,
+    10,
+    11
+  ],
+  "solutions": 0,
+  "source_sha256": "c83d2b042705b252031eba5947ab34f4605a69423371c23db969a367e0e8d5bf",
+  "three_gap_one_trail_queries": [
+    {
+      "excluded_components": 9,
+      "failed_states": 137,
+      "holes": 3,
+      "mode": "three-single",
+      "nodes": 515,
+      "proved_component_upper": 8
+    },
+    {
+      "excluded_components": 11,
+      "failed_states": 697,
+      "holes": 4,
+      "mode": "three-single",
+      "nodes": 1976,
+      "proved_component_upper": 10
+    },
+    {
+      "excluded_components": 12,
+      "failed_states": 3263,
+      "holes": 5,
+      "mode": "three-single",
+      "nodes": 10261,
+      "proved_component_upper": 11
+    },
+    {
+      "excluded_components": 9,
+      "failed_states": 49,
+      "holes": 3,
+      "mode": "double-plus-single",
+      "nodes": 213,
+      "proved_component_upper": 8
+    },
+    {
+      "excluded_components": 11,
+      "failed_states": 230,
+      "holes": 4,
+      "mode": "double-plus-single",
+      "nodes": 655,
+      "proved_component_upper": 10
+    },
+    {
+      "excluded_components": 12,
+      "failed_states": 827,
+      "holes": 5,
+      "mode": "double-plus-single",
+      "nodes": 2839,
+      "proved_component_upper": 11
+    }
+  ],
+  "two_gap_one_trail_certified_upper": [
+    {
+      "holes": 2,
+      "mode": "two",
+      "upper": 5
+    },
+    {
+      "holes": 3,
+      "mode": "two",
+      "upper": 7
+    },
+    {
+      "holes": 4,
+      "mode": "two",
+      "upper": 8
+    },
+    {
+      "holes": 5,
+      "mode": "two",
+      "upper": 10
+    },
+    {
+      "holes": 2,
+      "mode": "double",
+      "upper": 5
+    },
+    {
+      "holes": 3,
+      "mode": "double",
+      "upper": 7
+    },
+    {
+      "holes": 4,
+      "mode": "double",
+      "upper": 8
+    },
+    {
+      "holes": 5,
+      "mode": "double",
+      "upper": 10
+    }
+  ]
+}

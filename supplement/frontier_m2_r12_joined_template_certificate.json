@@ -1,0 +1,246 @@
+{
+  "arithmetic": {
+    "1": {
+      "k": 25,
+      "possibilities": [
+        [
+          4,
+          1,
+          20
+        ]
+      ],
+      "u": 9
+    },
+    "2": {
+      "k": 24,
+      "possibilities": [
+        [
+          4,
+          0,
+          20
+        ]
+      ],
+      "u": 8
+    }
+  },
+  "base_row_payload_classes_per_merge": 4,
+  "format": "frontier-m2-r12-joined-template-certificate-v1",
+  "r1": {
+    "base_histogram": {
+      "3": 4,
+      "4": 1,
+      "5": 20
+    },
+    "by_template": {
+      "T0": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "T1": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "T2": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "compatible_insertions": 0,
+    "forced_X_J_F": [
+      4,
+      1,
+      20
+    ],
+    "gap_checks": 24,
+    "sharp_reset_distributions": [
+      [
+        2,
+        2,
+        0
+      ],
+      [
+        2,
+        1,
+        1
+      ]
+    ],
+    "solutions": 0,
+    "v2_joined_component_mapping_audit": {
+      "anchored_attempts": 308880,
+      "valid_anchored_components": 28800,
+      "valid_anchored_components_by_base_length": {
+        "3": 7920,
+        "4": 10080,
+        "5": 10800
+      }
+    }
+  },
+  "r2": {
+    "base_case_counts": [
+      {
+        "base_cover_orbits_after_trail_swap": 8,
+        "disjoint_second_images": 19,
+        "normalized_base_covers_before_trail_swap": 16,
+        "second": "T2",
+        "third": "T0"
+      },
+      {
+        "base_cover_orbits_after_trail_swap": 0,
+        "disjoint_second_images": 20,
+        "normalized_base_covers_before_trail_swap": 0,
+        "second": "T1",
+        "third": "T1"
+      }
+    ],
+    "base_cover_orbit_audit": {
+      "S6_orbit_size_counts_before_trail_swap": {
+        "720": 16
+      },
+      "cover_orbits_after_trail_swap": 8,
+      "normalized_covers_before_trail_swap": 16
+    },
+    "base_covers": 8,
+    "base_histogram": {
+      "3": 4,
+      "5": 20
+    },
+    "cover_records": [
+      {
+        "case": [
+          "T2",
+          "T0"
+        ],
+        "eligible_v2_records": 0,
+        "eligible_v3_solutions": 0,
+        "missing_class_mask_hex": "000000410000000012028000080020"
+      },
+      {
+        "case": [
+          "T2",
+          "T0"
+        ],
+        "eligible_v2_records": 0,
+        "eligible_v3_solutions": 0,
+        "missing_class_mask_hex": "000000410000000012028000080020"
+      },
+      {
+        "case": [
+          "T2",
+          "T0"
+        ],
+        "eligible_v2_records": 0,
+        "eligible_v3_solutions": 0,
+        "missing_class_mask_hex": "000000410000000012028000080020"
+      },
+      {
+        "case": [
+          "T2",
+          "T0"
+        ],
+        "eligible_v2_records": 0,
+        "eligible_v3_solutions": 0,
+        "missing_class_mask_hex": "000000410000000012028000080020"
+      },
+      {
+        "case": [
+          "T2",
+          "T0"
+        ],
+        "eligible_v2_records": 0,
+        "eligible_v3_solutions": 0,
+        "missing_class_mask_hex": "020000000000800000028000080320"
+      },
+      {
+        "case": [
+          "T2",
+          "T0"
+        ],
+        "eligible_v2_records": 0,
+        "eligible_v3_solutions": 0,
+        "missing_class_mask_hex": "020000000000800000028000080320"
+      },
+      {
+        "case": [
+          "T2",
+          "T0"
+        ],
+        "eligible_v2_records": 0,
+        "eligible_v3_solutions": 0,
+        "missing_class_mask_hex": "020000000000800000028000080320"
+      },
+      {
+        "case": [
+          "T2",
+          "T0"
+        ],
+        "eligible_v2_records": 0,
+        "eligible_v3_solutions": 0,
+        "missing_class_mask_hex": "020000000000800000028000080320"
+      }
+    ],
+    "distinct_target_base_rows": 42,
+    "double_component_pair_checks": 0,
+    "double_v2_solutions": 0,
+    "forced_X_J_F": [
+      4,
+      0,
+      20
+    ],
+    "sharp_reset_distributions": [
+      [
+        2,
+        2,
+        0
+      ],
+      [
+        2,
+        1,
+        1
+      ]
+    ],
+    "single_component_record_checks": 49984,
+    "single_v3_solutions": 0,
+    "solutions": 0,
+    "v2_mapping_audit": {
+      "anchored_attempts": 308880,
+      "valid_anchored_components": 28800,
+      "valid_anchored_components_by_base_length": {
+        "3": 7920,
+        "4": 10080,
+        "5": 10800
+      }
+    },
+    "v3_target_audit": {
+      "anchored_attempts": 426426,
+      "valid_anchored_components": 10416,
+      "valid_anchored_components_by_base_length": {
+        "3": 1056,
+        "5": 9360
+      },
+      "valid_anchored_components_by_multiplicity": {
+        "2,2": 10194,
+        "3": 222
+      }
+    }
+  },
+  "solutions": 0,
+  "source_sha256": "43a7763a15247e16a71b631e446f276e013c04234b444f638a3043d4dd262d9d"
+}

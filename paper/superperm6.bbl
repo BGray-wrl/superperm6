@@ -1,0 +1,85 @@
+\begin{thebibliography}{10}
+
+\bibitem{AnonymousHoustonPantoneVatter2018}
+{Anonymous 4chan poster}, R.~Houston, J.~Pantone, and V.~Vatter.
+\newblock A lower bound on the length of the shortest superpattern, 2018.
+\newblock Expository proof archived with OEIS A180632,
+  \url{https://oeis.org/A180632/a180632.pdf}.
+
+\bibitem{AshlockTillotson1993}
+D.~A. Ashlock and J.~Tillotson.
+\newblock Construction of small superpermutations and minimal injective
+  superstrings.
+\newblock {\em Congressus Numerantium}, 93:91--98, 1993.
+
+\bibitem{Lean4}
+L.~de~Moura and S.~Ullrich.
+\newblock The {Lean} 4 theorem prover and programming language.
+\newblock In {\em Automated Deduction -- CADE 28}, volume 12699 of {\em Lecture
+  Notes in Computer Science}, pages 625--635. Springer, 2021.
+
+\bibitem{EganOverview}
+G.~Egan.
+\newblock Superpermutations.
+\newblock
+  \url{https://www.gregegan.net/SCIENCE/Superpermutations/Superpermutations.html},
+  2018.
+\newblock Historical and computational overview.
+
+\bibitem{EngenVatter2021}
+M.~Engen and V.~Vatter.
+\newblock Containing all permutations.
+\newblock {\em The American Mathematical Monthly}, 128(1):4--24, 2021.
+\newblock \url{https://doi.org/10.1080/00029890.2021.1835384};
+  \url{https://arxiv.org/abs/1810.08252}.
+
+\bibitem{Houston2014}
+R.~Houston.
+\newblock Tackling the minimal superpermutation problem.
+\newblock \url{https://arxiv.org/abs/1408.5108}, 2014.
+
+\bibitem{Jacques1968}
+A.~Jacques.
+\newblock Sur le genre d'une paire de substitutions.
+\newblock {\em Comptes Rendus de l'Acad\'emie des Sciences, Paris, S\'erie A},
+  267:625--627, 1968.
+
+\bibitem{Johnston2013}
+N.~Johnston.
+\newblock Non-uniqueness of minimal superpermutations.
+\newblock {\em Discrete Mathematics}, 313(14):1553--1557, 2013.
+\newblock \url{https://doi.org/10.1016/j.disc.2013.03.024};
+  \url{https://arxiv.org/abs/1303.4150}.
+
+\bibitem{Johnston2014}
+N.~Johnston.
+\newblock All minimal superpermutations on five symbols have been found.
+\newblock
+  \url{https://www.njohnston.ca/2014/08/all-minimal-superpermutations-on-five-symbols-have-been-found/},
+  2014.
+\newblock Reports B. Chaffin's exhaustive computation; see also OEIS A180632.
+
+\bibitem{LandoZvonkin2004}
+S.~K. Lando and A.~K. Zvonkin.
+\newblock {\em Graphs on Surfaces and Their Applications}, volume 141 of {\em
+  Encyclopaedia of Mathematical Sciences}.
+\newblock Springer-Verlag, Berlin, 2004.
+
+\bibitem{ORTools}
+L.~Perron and V.~Furnon.
+\newblock {OR-Tools}.
+\newblock Google Optimization Tools, version 9.15.6755,
+  \url{https://developers.google.com/optimization/}, 2026.
+
+\bibitem{Python}
+{Python Software Foundation}.
+\newblock Python language reference, version 3.9.
+\newblock \url{https://www.python.org/}, 2020.
+
+\bibitem{Mathlib2020}
+{The mathlib Community}.
+\newblock The {Lean} mathematical library.
+\newblock In {\em Proceedings of the 9th ACM SIGPLAN International Conference
+  on Certified Programs and Proofs (CPP 2020)}, pages 367--381. ACM, 2020.
+
+\end{thebibliography}

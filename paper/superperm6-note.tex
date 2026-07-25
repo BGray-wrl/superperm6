@@ -1,0 +1,103 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\RR}{\mathsf{R}}
+\newcommand{\FF}{\mathsf{F}}
+\newcommand{\cyc}{\operatorname{c}}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\pagestyle{empty}
+\setlength{\parskip}{2pt}
+
+\begin{document}
+
+\begin{center}
+{\large\bfseries A formally verified determination of $s(6)=872$}\\[2pt]
+{\itshape summary note}
+\end{center}
+
+\medskip
+
+\noindent\textbf{Result.}
+A \emph{superpermutation} on $n$ symbols is a word over $\{1,\dots,n\}$
+containing all $n!$ permutations as (contiguous) factors; $s(n)$ is the
+shortest length. The value $s(6)$ was the smallest open case: Houston (2014)
+found a word of length $872$, and the best lower bound was $868$ (the
+anonymous / Houston--Pantone--Vatter cyclic-class count, plus one). We prove
+the matching lower bound, so
+\[
+  s(6)=872 .
+\]
+The lower bound is unconditional---no symmetry, palindromicity, or
+special-structure assumption on the hypothetical word---and the whole proof,
+both bounds, is formally verified in Lean~4 (\texttt{mathlib}): no
+\texttt{sorry}s, and beyond the kernel it trusts only the native evaluator
+used for the finite enumerations.
+
+\medskip
+\noindent\textbf{Setup (standard).}
+Encode words as walks in the overlap graph on the $720$ permutations, with edge
+weight equal to the number of symbols one must append; a shortest
+superpermutation is a minimum-weight Hamiltonian path, and its length is
+$6+(\text{weight})$. Each vertex has one cost-one out-edge, a rotation $\RR$,
+and---after a weight-preserving normalization---one ``proper'' cost-two edge,
+tied to an insertion map $\FF$. The map $\RR$ has $120$ orbits (the cyclic
+classes, size $6$); $\FF$ has $144$ orbits (insertion blocks, size $5$).
+
+\medskip
+\noindent\textbf{The classical bound, and the new ingredient.}
+The known bound $s(6)\ge 867$ counts how many cyclic classes and ``$2$-loops''
+a walk must complete; that count saturates well below $872$. Our extra leverage
+is the \emph{interaction} of the two orbit systems. Deleting the expensive
+edges of a hypothetical word of length $\le 871$ leaves a cheap path cover
+described by three integers $r,q,p$ with $r+q+p\le 29$. An orbit inequality
+$r+q\ge 24+\ceil{r/5}$ pins these to a frontier $r+q+p=29$, and then a
+permutation-pair genus identity---the Euler formula
+\[
+  \cyc(\FF)+\cyc(A)+\cyc(\FF A)=|U|+2k-2g\qquad(g\ge 0)
+\]
+for $(\FF,A)$, where $A$ is the first-return rotation map on the run
+starts---forces a small \emph{defect equation}
+\[
+  m+a+b+\eta=4 .
+\]
+Its nonnegative solutions form $21$ structural families, $152$ cases in all.
+
+\medskip
+\noindent\textbf{Finishing.}
+Each case leaves a compact fingerprint: a short list of cyclic intervals
+(\emph{rows}) drawn from a fixed pool of $3600$, arranged on a bounded number of
+endpoint-compatible trails under explicit block-disjointness and hole-budget
+constraints. We prove that every hypothetical short word yields such a
+fingerprint (packaged as one combinatorial object), and then verify by
+exhaustive search that no fingerprint with the required parameters exists. The
+searches rest on per-trail capacity tables and on the fact that the ``next full
+block'' successor map has order four, so a trail carries at most four full
+rows. All $152$ cases are emptied; hence no superpermutation of length at most
+$871$ exists, i.e.\ $s(6)\ge 872$.
+
+\medskip
+\noindent\textbf{On sanity-checking this.}
+Because the argument is machine-checked from end to end, the question is not
+``is there a hidden gap?'' but ``is the formalized statement the intended
+one?''. The three places a skeptical reader would most want to probe are:
+(i)~the word-to-path encoding faithfully models superpermutations, including
+repeated factors (a two-directional lemma); (ii)~the genus identity above and
+the way it yields the defect equation; and (iii)~that each finite search is a
+\emph{relaxation} of the real constraints, so that finding it empty is a valid
+exclusion. All three are laid out in a $\sim$18-page writeup, and the Lean
+development together with its axiom audit is available.
+
+\bigskip
+\hrule
+\medskip
+\noindent\footnotesize
+The construction ($s(6)\le 872$) is due to Houston, arXiv:1408.5108; the
+$867$/$868$ lower bounds are due to an anonymous author, Houston, Pantone, and
+Vatter (OEIS A180632) and are surveyed by Engen and Vatter, \emph{Amer.\ Math.\
+Monthly} 128 (2021).
+
+\end{document}

@@ -1,0 +1,1125 @@
+{
+  "dependencies": {
+    "one_mark": {
+      "format": "frontier-m2-b1-weighted-phase-certificate-v1",
+      "path": "frontier_m2_b1_weighted_phase_certificate.json",
+      "sha256": "a3c1dac92b65b14574170cf85bc98b6dd2737909165040d957cdc89cdcbc2c6a"
+    },
+    "ordinary": {
+      "format": "reset-phase-capacity-dp-v1",
+      "path": "reset_phase_capacity_certificate.json",
+      "sha256": "7d91396dce6cc659c6df400be5a6c0427247e18591a7b241a85b3e183a85771d"
+    },
+    "three_marks": {
+      "format": "frontier-m1-three-defect-phase-certificate-v1",
+      "path": "frontier_m1_three_defect_phase_certificate.json",
+      "sha256": "a28831d837eaab961e5ecea21282be15377a1f6e87f19f44786d0c18d8bebf44"
+    },
+    "two_marks": {
+      "format": "frontier-m2-b2-two-defect-phase-certificate-v1",
+      "path": "frontier_m2_b2_two_defect_phase_certificate.json",
+      "sha256": "ce216974ee5646ae6392f2ae44c543176da6b82740caee2655e30501b5a967e2"
+    }
+  },
+  "eliminated_rows": [
+    {
+      "a": 0,
+      "b": 0,
+      "eta": 3,
+      "g": 0,
+      "h": 0,
+      "m": 1
+    },
+    {
+      "a": 0,
+      "b": 1,
+      "eta": 2,
+      "g": 0,
+      "h": 1,
+      "m": 1
+    },
+    {
+      "a": 0,
+      "b": 2,
+      "eta": 1,
+      "g": 0,
+      "h": 2,
+      "m": 1
+    },
+    {
+      "a": 0,
+      "b": 3,
+      "eta": 0,
+      "g": 0,
+      "h": 3,
+      "m": 1
+    },
+    {
+      "a": 1,
+      "b": 1,
+      "eta": 1,
+      "g": 0,
+      "h": 0,
+      "m": 1
+    },
+    {
+      "a": 1,
+      "b": 2,
+      "eta": 0,
+      "g": 0,
+      "h": 1,
+      "m": 1
+    },
+    {
+      "a": 2,
+      "b": 0,
+      "eta": 1,
+      "g": 1,
+      "h": 0,
+      "m": 1
+    },
+    {
+      "a": 2,
+      "b": 1,
+      "eta": 0,
+      "g": 1,
+      "h": 1,
+      "m": 1
+    }
+  ],
+  "format": "m1-low-hole-four-trail-capacity-v2",
+  "four_trail_convolution": [
+    {
+      "holes": 0,
+      "maximizing_ordered_splits": [
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "maximum_components": 16,
+      "ordered_hole_split_count": 1
+    },
+    {
+      "holes": 1,
+      "maximizing_ordered_splits": [
+        [
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ]
+      ],
+      "maximum_components": 17,
+      "ordered_hole_split_count": 4
+    },
+    {
+      "holes": 2,
+      "maximizing_ordered_splits": [
+        [
+          0,
+          0,
+          0,
+          2
+        ],
+        [
+          0,
+          0,
+          2,
+          0
+        ],
+        [
+          0,
+          2,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          0,
+          0
+        ]
+      ],
+      "maximum_components": 19,
+      "ordered_hole_split_count": 10
+    },
+    {
+      "holes": 3,
+      "maximizing_ordered_splits": [
+        [
+          0,
+          0,
+          0,
+          3
+        ],
+        [
+          0,
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          0,
+          2,
+          1
+        ],
+        [
+          0,
+          0,
+          3,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          2
+        ],
+        [
+          0,
+          1,
+          2,
+          0
+        ],
+        [
+          0,
+          2,
+          0,
+          1
+        ],
+        [
+          0,
+          2,
+          1,
+          0
+        ],
+        [
+          0,
+          3,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          2
+        ],
+        [
+          1,
+          0,
+          2,
+          0
+        ],
+        [
+          1,
+          2,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          0,
+          1
+        ],
+        [
+          2,
+          0,
+          1,
+          0
+        ],
+        [
+          2,
+          1,
+          0,
+          0
+        ],
+        [
+          3,
+          0,
+          0,
+          0
+        ]
+      ],
+      "maximum_components": 20,
+      "ordered_hole_split_count": 20
+    },
+    {
+      "holes": 4,
+      "maximizing_ordered_splits": [
+        [
+          0,
+          0,
+          0,
+          4
+        ],
+        [
+          0,
+          0,
+          2,
+          2
+        ],
+        [
+          0,
+          0,
+          4,
+          0
+        ],
+        [
+          0,
+          2,
+          0,
+          2
+        ],
+        [
+          0,
+          2,
+          2,
+          0
+        ],
+        [
+          0,
+          4,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          0,
+          2
+        ],
+        [
+          2,
+          0,
+          2,
+          0
+        ],
+        [
+          2,
+          2,
+          0,
+          0
+        ],
+        [
+          4,
+          0,
+          0,
+          0
+        ]
+      ],
+      "maximum_components": 22,
+      "ordered_hole_split_count": 35
+    },
+    {
+      "holes": 5,
+      "maximizing_ordered_splits": [
+        [
+          0,
+          0,
+          0,
+          5
+        ],
+        [
+          0,
+          0,
+          1,
+          4
+        ],
+        [
+          0,
+          0,
+          2,
+          3
+        ],
+        [
+          0,
+          0,
+          3,
+          2
+        ],
+        [
+          0,
+          0,
+          4,
+          1
+        ],
+        [
+          0,
+          0,
+          5,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          4
+        ],
+        [
+          0,
+          1,
+          2,
+          2
+        ],
+        [
+          0,
+          1,
+          4,
+          0
+        ],
+        [
+          0,
+          2,
+          0,
+          3
+        ],
+        [
+          0,
+          2,
+          1,
+          2
+        ],
+        [
+          0,
+          2,
+          2,
+          1
+        ],
+        [
+          0,
+          2,
+          3,
+          0
+        ],
+        [
+          0,
+          3,
+          0,
+          2
+        ],
+        [
+          0,
+          3,
+          2,
+          0
+        ],
+        [
+          0,
+          4,
+          0,
+          1
+        ],
+        [
+          0,
+          4,
+          1,
+          0
+        ],
+        [
+          0,
+          5,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          4
+        ],
+        [
+          1,
+          0,
+          2,
+          2
+        ],
+        [
+          1,
+          0,
+          4,
+          0
+        ],
+        [
+          1,
+          2,
+          0,
+          2
+        ],
+        [
+          1,
+          2,
+          2,
+          0
+        ],
+        [
+          1,
+          4,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          0,
+          3
+        ],
+        [
+          2,
+          0,
+          1,
+          2
+        ],
+        [
+          2,
+          0,
+          2,
+          1
+        ],
+        [
+          2,
+          0,
+          3,
+          0
+        ],
+        [
+          2,
+          1,
+          0,
+          2
+        ],
+        [
+          2,
+          1,
+          2,
+          0
+        ],
+        [
+          2,
+          2,
+          0,
+          1
+        ],
+        [
+          2,
+          2,
+          1,
+          0
+        ],
+        [
+          2,
+          3,
+          0,
+          0
+        ],
+        [
+          3,
+          0,
+          0,
+          2
+        ],
+        [
+          3,
+          0,
+          2,
+          0
+        ],
+        [
+          3,
+          2,
+          0,
+          0
+        ],
+        [
+          4,
+          0,
+          0,
+          1
+        ],
+        [
+          4,
+          0,
+          1,
+          0
+        ],
+        [
+          4,
+          1,
+          0,
+          0
+        ],
+        [
+          5,
+          0,
+          0,
+          0
+        ]
+      ],
+      "maximum_components": 23,
+      "ordered_hole_split_count": 56
+    }
+  ],
+  "local_component_capacities_by_holes_0_to_5": {
+    "double": [
+      -1,
+      -1,
+      5,
+      7,
+      8,
+      10
+    ],
+    "double_single": [
+      -1,
+      -1,
+      -1,
+      8,
+      10,
+      11
+    ],
+    "ordinary": [
+      4,
+      5,
+      7,
+      8,
+      10,
+      11
+    ],
+    "single": [
+      -1,
+      4,
+      5,
+      8,
+      9,
+      11
+    ],
+    "three_singles": [
+      -1,
+      -1,
+      -1,
+      8,
+      10,
+      11
+    ],
+    "two_singles": [
+      -1,
+      -1,
+      5,
+      7,
+      8,
+      10
+    ]
+  },
+  "m1_minimum_required_components_by_holes_0_to_5": [
+    20,
+    21,
+    22,
+    23,
+    24,
+    25
+  ],
+  "ordinary_one_trail_bound_0_to_5": [
+    4,
+    5,
+    7,
+    8,
+    10,
+    11
+  ],
+  "represented_hidden_gap_scenarios": [
+    {
+      "feasible_scenario_hole_split_count_by_holes_0_to_5": [
+        1,
+        4,
+        10,
+        20,
+        35,
+        56
+      ],
+      "labelled_scenario_count": 1,
+      "maximum_components_by_holes_0_to_5": [
+        16,
+        17,
+        19,
+        20,
+        22,
+        23
+      ],
+      "represented_hidden_gaps": 0
+    },
+    {
+      "feasible_scenario_hole_split_count_by_holes_0_to_5": [
+        0,
+        4,
+        16,
+        40,
+        80,
+        140
+      ],
+      "labelled_scenario_count": 4,
+      "maximum_components_by_holes_0_to_5": [
+        -1,
+        16,
+        17,
+        20,
+        21,
+        23
+      ],
+      "represented_hidden_gaps": 1
+    },
+    {
+      "feasible_scenario_hole_split_count_by_holes_0_to_5": [
+        0,
+        0,
+        14,
+        56,
+        140,
+        280
+      ],
+      "labelled_scenario_count": 14,
+      "maximum_components_by_holes_0_to_5": [
+        -1,
+        -1,
+        17,
+        19,
+        20,
+        22
+      ],
+      "represented_hidden_gaps": 2
+    },
+    {
+      "feasible_scenario_hole_split_count_by_holes_0_to_5": [
+        0,
+        0,
+        0,
+        36,
+        144,
+        360
+      ],
+      "labelled_scenario_count": 36,
+      "maximum_components_by_holes_0_to_5": [
+        -1,
+        -1,
+        -1,
+        20,
+        22,
+        23
+      ],
+      "represented_hidden_gaps": 3
+    }
+  ],
+  "solutions": 0,
+  "source_sha256": "385c6a7a22bac5e12abcd8d7c8525e7f7d0e56b130c2acf515a8f535fbe6fba3",
+  "tuple_arithmetic": [
+    {
+      "comparisons": [
+        {
+          "four_trail_component_upper": 23,
+          "holes": 5,
+          "r": 0,
+          "required_components": 25
+        },
+        {
+          "four_trail_component_upper": 22,
+          "holes": 4,
+          "r": 1,
+          "required_components": 24
+        },
+        {
+          "four_trail_component_upper": 20,
+          "holes": 3,
+          "r": 2,
+          "required_components": 23
+        },
+        {
+          "four_trail_component_upper": 19,
+          "holes": 2,
+          "r": 3,
+          "required_components": 22
+        },
+        {
+          "four_trail_component_upper": 17,
+          "holes": 1,
+          "r": 4,
+          "required_components": 21
+        },
+        {
+          "four_trail_component_upper": 16,
+          "holes": 0,
+          "r": 5,
+          "required_components": 20
+        }
+      ],
+      "extra_faces_to_discard": 0,
+      "final_trail_upper": 4,
+      "initial_trail_upper": 4,
+      "represented_gap_upper": 0,
+      "tuple": {
+        "a": 0,
+        "b": 0,
+        "eta": 3,
+        "g": 0,
+        "h": 0,
+        "m": 1
+      },
+      "within_face_merges": 0
+    },
+    {
+      "comparisons": [
+        {
+          "four_trail_component_upper": 23,
+          "holes": 5,
+          "r": 0,
+          "required_components": 25
+        },
+        {
+          "four_trail_component_upper": 22,
+          "holes": 4,
+          "r": 1,
+          "required_components": 24
+        },
+        {
+          "four_trail_component_upper": 20,
+          "holes": 3,
+          "r": 2,
+          "required_components": 23
+        },
+        {
+          "four_trail_component_upper": 19,
+          "holes": 2,
+          "r": 3,
+          "required_components": 22
+        },
+        {
+          "four_trail_component_upper": 17,
+          "holes": 1,
+          "r": 4,
+          "required_components": 21
+        },
+        {
+          "four_trail_component_upper": 16,
+          "holes": 0,
+          "r": 5,
+          "required_components": 20
+        }
+      ],
+      "extra_faces_to_discard": 0,
+      "final_trail_upper": 4,
+      "initial_trail_upper": 3,
+      "represented_gap_upper": 1,
+      "tuple": {
+        "a": 0,
+        "b": 1,
+        "eta": 2,
+        "g": 0,
+        "h": 1,
+        "m": 1
+      },
+      "within_face_merges": 1
+    },
+    {
+      "comparisons": [
+        {
+          "four_trail_component_upper": 23,
+          "holes": 5,
+          "r": 0,
+          "required_components": 25
+        },
+        {
+          "four_trail_component_upper": 22,
+          "holes": 4,
+          "r": 1,
+          "required_components": 24
+        },
+        {
+          "four_trail_component_upper": 20,
+          "holes": 3,
+          "r": 2,
+          "required_components": 23
+        },
+        {
+          "four_trail_component_upper": 19,
+          "holes": 2,
+          "r": 3,
+          "required_components": 22
+        },
+        {
+          "four_trail_component_upper": 17,
+          "holes": 1,
+          "r": 4,
+          "required_components": 21
+        },
+        {
+          "four_trail_component_upper": 16,
+          "holes": 0,
+          "r": 5,
+          "required_components": 20
+        }
+      ],
+      "extra_faces_to_discard": 0,
+      "final_trail_upper": 4,
+      "initial_trail_upper": 2,
+      "represented_gap_upper": 2,
+      "tuple": {
+        "a": 0,
+        "b": 2,
+        "eta": 1,
+        "g": 0,
+        "h": 2,
+        "m": 1
+      },
+      "within_face_merges": 2
+    },
+    {
+      "comparisons": [
+        {
+          "four_trail_component_upper": 23,
+          "holes": 5,
+          "r": 0,
+          "required_components": 25
+        },
+        {
+          "four_trail_component_upper": 22,
+          "holes": 4,
+          "r": 1,
+          "required_components": 24
+        },
+        {
+          "four_trail_component_upper": 20,
+          "holes": 3,
+          "r": 2,
+          "required_components": 23
+        },
+        {
+          "four_trail_component_upper": 19,
+          "holes": 2,
+          "r": 3,
+          "required_components": 22
+        },
+        {
+          "four_trail_component_upper": 17,
+          "holes": 1,
+          "r": 4,
+          "required_components": 21
+        },
+        {
+          "four_trail_component_upper": 16,
+          "holes": 0,
+          "r": 5,
+          "required_components": 20
+        }
+      ],
+      "extra_faces_to_discard": 0,
+      "final_trail_upper": 4,
+      "initial_trail_upper": 1,
+      "represented_gap_upper": 3,
+      "tuple": {
+        "a": 0,
+        "b": 3,
+        "eta": 0,
+        "g": 0,
+        "h": 3,
+        "m": 1
+      },
+      "within_face_merges": 3
+    },
+    {
+      "comparisons": [
+        {
+          "four_trail_component_upper": 22,
+          "holes": 4,
+          "r": 1,
+          "required_components": 25
+        },
+        {
+          "four_trail_component_upper": 20,
+          "holes": 3,
+          "r": 2,
+          "required_components": 24
+        },
+        {
+          "four_trail_component_upper": 19,
+          "holes": 2,
+          "r": 3,
+          "required_components": 23
+        },
+        {
+          "four_trail_component_upper": 17,
+          "holes": 1,
+          "r": 4,
+          "required_components": 22
+        },
+        {
+          "four_trail_component_upper": 16,
+          "holes": 0,
+          "r": 5,
+          "required_components": 21
+        }
+      ],
+      "extra_faces_to_discard": 1,
+      "final_trail_upper": 3,
+      "initial_trail_upper": 2,
+      "represented_gap_upper": 1,
+      "tuple": {
+        "a": 1,
+        "b": 1,
+        "eta": 1,
+        "g": 0,
+        "h": 0,
+        "m": 1
+      },
+      "within_face_merges": 0
+    },
+    {
+      "comparisons": [
+        {
+          "four_trail_component_upper": 22,
+          "holes": 4,
+          "r": 1,
+          "required_components": 25
+        },
+        {
+          "four_trail_component_upper": 20,
+          "holes": 3,
+          "r": 2,
+          "required_components": 24
+        },
+        {
+          "four_trail_component_upper": 19,
+          "holes": 2,
+          "r": 3,
+          "required_components": 23
+        },
+        {
+          "four_trail_component_upper": 17,
+          "holes": 1,
+          "r": 4,
+          "required_components": 22
+        },
+        {
+          "four_trail_component_upper": 16,
+          "holes": 0,
+          "r": 5,
+          "required_components": 21
+        }
+      ],
+      "extra_faces_to_discard": 1,
+      "final_trail_upper": 3,
+      "initial_trail_upper": 1,
+      "represented_gap_upper": 2,
+      "tuple": {
+        "a": 1,
+        "b": 2,
+        "eta": 0,
+        "g": 0,
+        "h": 1,
+        "m": 1
+      },
+      "within_face_merges": 1
+    },
+    {
+      "comparisons": [
+        {
+          "four_trail_component_upper": 20,
+          "holes": 3,
+          "r": 2,
+          "required_components": 25
+        },
+        {
+          "four_trail_component_upper": 19,
+          "holes": 2,
+          "r": 3,
+          "required_components": 24
+        },
+        {
+          "four_trail_component_upper": 17,
+          "holes": 1,
+          "r": 4,
+          "required_components": 23
+        },
+        {
+          "four_trail_component_upper": 16,
+          "holes": 0,
+          "r": 5,
+          "required_components": 22
+        }
+      ],
+      "extra_faces_to_discard": 0,
+      "final_trail_upper": 2,
+      "initial_trail_upper": 2,
+      "represented_gap_upper": 0,
+      "tuple": {
+        "a": 2,
+        "b": 0,
+        "eta": 1,
+        "g": 1,
+        "h": 0,
+        "m": 1
+      },
+      "within_face_merges": 0
+    },
+    {
+      "comparisons": [
+        {
+          "four_trail_component_upper": 20,
+          "holes": 3,
+          "r": 2,
+          "required_components": 25
+        },
+        {
+          "four_trail_component_upper": 19,
+          "holes": 2,
+          "r": 3,
+          "required_components": 24
+        },
+        {
+          "four_trail_component_upper": 17,
+          "holes": 1,
+          "r": 4,
+          "required_components": 23
+        },
+        {
+          "four_trail_component_upper": 16,
+          "holes": 0,
+          "r": 5,
+          "required_components": 22
+        }
+      ],
+      "extra_faces_to_discard": 0,
+      "final_trail_upper": 2,
+      "initial_trail_upper": 1,
+      "represented_gap_upper": 1,
+      "tuple": {
+        "a": 2,
+        "b": 1,
+        "eta": 0,
+        "g": 1,
+        "h": 1,
+        "m": 1
+      },
+      "within_face_merges": 1
+    }
+  ]
+}

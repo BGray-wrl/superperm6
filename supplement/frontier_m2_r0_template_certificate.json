@@ -1,0 +1,138 @@
+{
+  "candidate_count": 3600,
+  "capacity_by_length3_reset_count": [
+    4,
+    6,
+    8,
+    8,
+    10,
+    10
+  ],
+  "format": "frontier-m2-r0-template-certificate-v1",
+  "normalized_template_counts": {
+    "T0": 1,
+    "T1": 1,
+    "T1dL": 1,
+    "T1dR": 1,
+    "T2": 1,
+    "T2dL": 1,
+    "T2dR": 1
+  },
+  "pattern_a": {
+    "cases": [
+      {
+        "class_complement_candidates": 0,
+        "disjoint_second_images": 20,
+        "second": "T2dL",
+        "second_images": 720,
+        "solutions": 0,
+        "third": "T1"
+      },
+      {
+        "class_complement_candidates": 0,
+        "disjoint_second_images": 20,
+        "second": "T2dR",
+        "second_images": 720,
+        "solutions": 0,
+        "third": "T1"
+      },
+      {
+        "class_complement_candidates": 0,
+        "disjoint_second_images": 19,
+        "second": "T2",
+        "second_images": 720,
+        "solutions": 0,
+        "third": "T1dL"
+      },
+      {
+        "class_complement_candidates": 0,
+        "disjoint_second_images": 19,
+        "second": "T2",
+        "second_images": 720,
+        "solutions": 0,
+        "third": "T1dR"
+      }
+    ],
+    "solutions": 0,
+    "variant_counts": {
+      "T0": 720,
+      "T1": 720,
+      "T1dL": 720,
+      "T1dR": 720,
+      "T2": 720,
+      "T2dL": 720,
+      "T2dR": 720
+    }
+  },
+  "pattern_b": {
+    "by_template": {
+      "T0": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "T1": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "T2": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "compatible_normalized_trails": 0,
+    "gap_checks": 24
+  },
+  "solutions": 0,
+  "source_sha256": "2a37310d958c5f82cc4aba24c3829b0a1d1fb3db8a967e596e281b67287776c8",
+  "template_segments": {
+    "T0": [
+      4
+    ],
+    "T1": [
+      3,
+      3
+    ],
+    "T1dL": [
+      2,
+      3
+    ],
+    "T1dR": [
+      3,
+      2
+    ],
+    "T2": [
+      3,
+      2,
+      3
+    ],
+    "T2dL": [
+      2,
+      2,
+      3
+    ],
+    "T2dR": [
+      3,
+      2,
+      2
+    ]
+  },
+  "triple_count": 120
+}

@@ -1,0 +1,24 @@
+# Lean build tree and toolchain — regenerable from lean-toolchain + lake-manifest.json
+.lake/
+.elan/
+
+# LaTeX intermediates
+*.aux
+*.bbl.bak
+*.blg
+*.log
+*.out
+*.synctex.gz
+*.fdb_latexmk
+*.fls
+
+# Python
+__pycache__/
+*.pyc
+
+# OS / editor
+.DS_Store
+*.swp
+
+# Never commit credentials
+.env

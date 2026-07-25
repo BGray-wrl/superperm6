@@ -1,0 +1,1170 @@
+\documentclass[11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,longtable,array}
+\usepackage{enumerate}
+\usepackage{microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage{fancyvrb}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+
+\hypersetup{
+  pdftitle={The exact length of a shortest superpermutation on six symbols},
+  pdfauthor={},
+  pdfkeywords={superpermutation, shortest common superstring, permutation, formal verification}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Sn}{\mathcal{S}}
+\newcommand{\RR}{\mathsf{R}}
+\newcommand{\FF}{\mathsf{F}}
+\newcommand{\TT}{\mathsf{T}}
+\newcommand{\GG}{\mathsf{G}}
+\newcommand{\cyc}{\operatorname{c}}
+\newcommand{\bits}[1]{\texttt{#1}}
+\newcommand{\Sha}{\operatorname{SHA\text{-}256}}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+
+\title{The Exact Length of a Shortest Superpermutation\\on Six Symbols}
+\author{}
+\date{July 24, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A \emph{superpermutation} on six symbols is a word over $\{1,\dots,6\}$ that
+contains each of the $720$ permutations as a factor.  We prove that the
+shortest such word has length $872$.  This settles the smallest previously
+unknown value of the superpermutation length function and matches a
+construction found by Houston in 2014.  The upper bound is a single explicit
+word.  The lower bound---that no word of length $871$ or less contains all
+$720$ permutations---is proved with no assumption of symmetry, palindromicity,
+or special structure on the hypothetical word.  An arbitrary superpermutation
+is encoded as a minimum-weight Hamiltonian path in the overlap graph on the
+$720$ permutations; a normalization, an orbit inequality that sharpens the
+classical cyclic-class count, and a genus identity relating the rotation and
+insertion orbit systems then confine any word of length at most $871$ to $152$
+combinatorial profiles.  Each profile is excluded by an exhaustive search over
+a fixed set of $3600$ short cyclic intervals.  The entire argument---both
+bounds---has been formally verified in Lean~4: the development contains no
+\texttt{sorry}, and beyond the proof kernel it trusts only the native
+evaluator used to discharge the finite enumerations.
+\end{abstract}
+
+\noindent\textbf{Keywords.}
+Superpermutation; shortest common superstring; overlap graph; permutation map;
+exhaustive enumeration; formal verification.
+
+\noindent\textbf{Mathematics Subject Classification (2020).}
+05A05, 05C45, 68R05, 68V20.
+
+\section{Introduction}\label{sec:intro}
+
+Write $[n]=\{1,\dots,n\}$.  A \emph{superpermutation} on $n$ symbols is a word
+over $[n]$ that contains every permutation of $[n]$ as a factor (a contiguous
+subword), and $s(n)$ denotes the least length of such a word.  Ashlock and
+Tillotson~\cite{AshlockTillotson1993} posed the problem of determining $s(n)$,
+showed that $\sum_{i=1}^{n} i!$ symbols suffice, and conjectured this to be
+optimal.  Their construction is palindromic and had been checked to be shortest
+for $n\le 4$; Johnston~\cite{Johnston2013} showed that shortest
+superpermutations need not be unique for $n\ge 5$, and shortly afterwards a
+computer search of Chaffin established that $s(5)=153=\sum_{i=1}^{5} i!$, with
+exactly eight shortest words~\cite{Johnston2014}.
+
+The conjecture $s(n)=\sum_{i=1}^{n} i!$ first fails at $n=6$.  In 2014 Houston
+\cite{Houston2014}, treating the problem as an asymmetric travelling-salesman
+instance, found a superpermutation on six symbols of length $872$, one shorter
+than the conjectured $\sum_{i=1}^{6} i!=873$.  On the lower side, an argument
+that originated anonymously and was later written up by Houston, Pantone, and
+Vatter~\cite{AnonymousHoustonPantoneVatter2018} shows
+$s(n)\ge n!+(n-1)!+(n-2)!+n-3$; at $n=6$ this reads $s(6)\ge 867$, and Houston
+subsequently raised the bound by one to $868$ (see the survey of Engen and
+Vatter~\cite{EngenVatter2021}, which places this problem in its broader
+context).  Thus the standing bounds for six symbols were
+\[
+  868\le s(6)\le 872,
+\]
+and whether the upper bound is tight was, in Houston's words, ``within reach of
+current technology'' but unresolved.  Our result closes the gap.
+
+\begin{theorem}[Main theorem]\label{thm:main}
+The shortest superpermutation on six symbols has length
+\[
+  s(6)=872.
+\]
+\end{theorem}
+
+The upper bound is not new: the length-$872$ word of Houston already
+witnesses $s(6)\le 872$, and we simply reproduce and re-verify it in
+Section~\ref{sec:upper}.  The content of the theorem is the matching lower
+bound
+\[
+  s(6)\ge 872,
+\]
+which we prove here for the first time.  The proof is computer assisted, but
+the computation is small and structured: rather than searching directly among
+Hamiltonian paths on $720$ vertices, we reduce, by purely combinatorial means,
+to an exhaustive search over $3600$ short cyclic intervals.
+
+\subsection*{Outline of the lower bound}
+
+The reduction runs in four stages, each narrowing the description of a
+hypothetical short word.
+
+\begin{enumerate}[(i)]
+\item \emph{From words to paths} (Section~\ref{sec:overlap}).  Following the
+  standard overlap-graph encoding, an arbitrary superpermutation---possibly
+  with repeated factors---yields a minimum-weight Hamiltonian path on the $720$
+  permutations.  After a weight-preserving normalization, deleting the
+  expensive edges leaves a cover of the permutations by cheap paths, whose
+  cost we summarize in three integers $r,q,p$.  A word of length at most $871$
+  forces $r+q+p\le 29$.
+
+\item \emph{The orbit inequality} (Section~\ref{sec:frontier}).  The cheap
+  cover interacts with two systems of orbits: the $120$ cyclic (rotation)
+  classes and $144$ insertion blocks.  Counting how the cheap edges knit these
+  together gives the inequality $r+q\ge 24+\ceil{r/5}$, which reduces the
+  problem to $55$ integer profiles on the boundary $r+q+p=29$.
+
+\item \emph{The defect equation} (Section~\ref{sec:registry}).  A genus
+  identity for the pair of permutations governing the two orbit systems turns
+  each profile into a small nonnegative solution of $m+a+b+\eta=4$.  There are
+  $21$ such structural families and, once the parameter $r$ is included, $152$
+  cases.
+
+\item \emph{Coarsening and elimination}
+  (Sections~\ref{sec:rows}--\ref{sec:elimination}).  Each surviving case leaves
+  a compact fingerprint: a short list of cyclic intervals (\emph{rows}) drawn
+  from a fixed pool of $3600$, arranged on a bounded number of compatible
+  trails and obeying explicit disjointness and budget constraints.  We prove
+  that every hypothetical short word produces such a fingerprint, and then
+  verify by exhaustive search that no fingerprint with the required parameters
+  exists.
+\end{enumerate}
+
+No step uses any feature of the hypothetical word beyond its normalized overlap
+path; in particular the argument assumes nothing about symmetry, periodicity,
+or the position of the identity permutation.
+
+\subsection*{Formal verification}
+
+The complete argument has been formalized in Lean~4~\cite{Lean4} on top of
+\texttt{mathlib}~\cite{Mathlib2020}.  Both the reductions of
+Sections~\ref{sec:overlap}--\ref{sec:rows} and the finite searches of
+Sections~\ref{sec:finite}--\ref{sec:elimination} are theorems in that
+development, which contains no \texttt{sorry} and declares no axioms of its
+own.  The finite enumerations are discharged by \texttt{native\_decide}, which
+compiles a decidable proposition to native code and runs it, admitting a
+positive result through a generated evaluation axiom; beyond the logical
+framework, the components trusted for the computational claims are Lean's
+compiler and evaluator.  We describe the formalization, and an independent
+replay of the searches, in Section~\ref{sec:repro}.  Throughout the paper we
+present the mathematics in the form that reads most cleanly; where the
+manuscript and the formal development originally diverged, the statements below
+follow the corrected, verified versions, and we flag the substantive changes as
+they arise.
+
+We print an explicit length-$872$ word in Appendix~\ref{app:witness}.  It is
+emitted by the supplement's constructor, which reads no stored solution but
+rebuilds the word from the two structural maps below; the word it produces is a
+valid $872$-symbol superpermutation, bytewise distinct from Houston's published
+string.  This concerns the reproduction pipeline only and makes no claim of
+independent discovery of the already known construction.
+
+Table~\ref{tab:notation} collects the parameters of the lower bound for
+reference.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}c p{5.2cm} c p{5.2cm}@{}}
+\toprule
+symbol & meaning & symbol & meaning\\
+\midrule
+$d(x,y)$ & overlap (append) cost & $\RR,\FF$ & rotation and insertion maps\\
+$r$ & deficit of cheap edges below $600$ & $q$ & chains after the cost-two edges\\
+$p$ & cheap path components & $S$ & starts of the cost-one runs\\
+$M$ & insertion blocks meeting $S$ & $k$ & components of the quotient graph\\
+$m$ & $M-24$ & $u$ & holes in the touched blocks\\
+$a$ & unused rank $r-(M-k)$ & $b$ & excess chains $q-k$\\
+$\eta$ & $p-1$ & $g$ & genus of $(\FF,A)$\\
+$h$ & chain fragmentation $q-\cyc(\TT)$ & $D$ & defect $m+a+b+\eta$\\
+\bottomrule
+\end{tabular}
+\caption{Notation for the lower-bound reduction.}
+\label{tab:notation}
+\end{table}
+
+\section{From words to cheap covers}\label{sec:overlap}
+
+Throughout we identify a permutation of $[6]$ with the six-letter word listing
+its values, and we write $\Sn$ for the set of $720$ such words.  For
+$x,y\in\Sn$, the \emph{overlap cost} $d(x,y)$ is the least number of symbols
+one must append to $x$ so that the resulting word ends in $y$; equivalently,
+\[
+  d(x,y)=6-\max\{\, j : \text{the length-$j$ suffix of $x$ equals the
+  length-$j$ prefix of $y$}\,\}.
+\]
+Concatenating optimal overlaps shows that $d$ obeys the triangle inequality
+$d(x,z)\le d(x,y)+d(y,z)$.  This is the overlap graph used throughout the
+subject~\cite{Houston2014,AnonymousHoustonPantoneVatter2018,EganOverview}; we
+record the correspondence between words and walks in the form we need.
+
+\begin{lemma}[Path formulation]\label{lem:path}
+For every $L$, there is a superpermutation on six symbols of length at most $L$
+if and only if there is an ordering $x_1,\dots,x_{720}$ of $\Sn$ with
+\[
+  6+\sum_{i=1}^{719} d(x_i,x_{i+1})\le L .
+\]
+In particular $s(6)=6+\min\sum_{i=1}^{719} d(x_i,x_{i+1})$, the minimum taken
+over all orderings of $\Sn$.
+\end{lemma}
+
+\begin{proof}
+Given an ordering with $6+\sum_i d(x_i,x_{i+1})\le L$, overlap the words
+greedily: the result is a word of length $6+\sum_i d(x_i,x_{i+1})\le L$
+containing each $x_i$.  Conversely, let $w$ be a
+superpermutation.  Choose one occurrence of each permutation and sort the
+$720$ chosen occurrences by starting position; distinct permutations occupy
+distinct starting positions, so this is a genuine ordering $x_1,\dots,x_{720}$.
+For consecutive chosen occurrences the overlap cost is at most the gap between
+their starts, and these gaps sum to at most $|w|-6$.  Hence
+$6+\sum_i d(x_i,x_{i+1})\le|w|$.  The argument allows $w$ to repeat factors and
+to carry unused prefixes or suffixes, so it imposes no hidden restriction on
+$w$.
+\end{proof}
+
+The overlap costs out of a vertex have a rigid shape, controlled by two maps.
+For $x=x_1x_2x_3x_4x_5x_6$ put
+\[
+  \RR(x)=x_2x_3x_4x_5x_6x_1,
+  \qquad
+  \FF(x)=x_2x_3x_4x_5x_1x_6 .
+\]
+The map $\RR$ cyclically rotates $x$; its orbits are the $120$
+\emph{cyclic classes}, each of size six.  The map $\FF$ rotates the first five
+symbols and fixes the last; its orbits are $144$ \emph{insertion blocks}, each
+of size five.  Every vertex $x$ has a unique cost-one successor, namely
+$\RR x$.  It has exactly two cost-two successors, $\RR^2 x$ and
+$x_3x_4x_5x_6x_2x_1$; the first merely repeats a rotation, and we will discard
+it, so we call the second the \emph{proper} cost-two successor.  (This is the
+weight-two edge already isolated in
+\cite{AnonymousHoustonPantoneVatter2018}.)  The remaining successors cost three
+or more.
+
+\begin{lemma}[Normalization]\label{lem:normalization}
+Among the minimum-weight Hamiltonian paths of Lemma~\ref{lem:path}, choose one
+using as many cost-one edges as possible.  It contains no edge $x\to\RR^2x$.
+\end{lemma}
+
+\begin{proof}
+Suppose $x\to\RR^2x$ occurs, and set $u=\RR x$; since $x\to\RR^2x$ is an edge,
+$u$ lies elsewhere on the path.  Remove $u$ from its current position: if $u$
+is interior, bridge its two former neighbours, which does not increase the
+weight by the triangle inequality; if $u$ is an endpoint, simply drop its one
+incident edge, which decreases the weight.  Then insert $u$ between $x$ and
+$\RR^2 x$, replacing the cost-two edge $x\to\RR^2x$ by the two cost-one edges
+$x\to u\to\RR^2 x$.  Neither edge at $u$'s old position was cost one, because
+the only cost-one edges incident to $u$ are $x\to u$ and $u\to\RR^2x$, and
+neither lies on the path while $x\to\RR^2x$ does.  So the weight does not
+increase, while the number of cost-one edges strictly increases, contradicting
+the choice of path.
+\end{proof}
+
+\noindent(The case split on the position of $u$, and the accompanying weight
+and cost-one comparisons, are the accounting that the informal ``no weaker'' of
+an earlier draft had elided; the formalization makes them explicit.)
+
+Assume from now on, aiming at a contradiction, that a superpermutation of
+length at most $871$ exists.  By Lemmas~\ref{lem:path} and
+\ref{lem:normalization} there is a normalized Hamiltonian path of weight at
+most $865$.  Delete from it every edge of cost four or more.  What remains is a
+vertex-disjoint cover of $\Sn$ by directed paths whose edges cost one, two, or
+three; say there are $p\ge1$ of them.  Each deleted edge cost at least four, so
+if we imagine reconnecting the $p$ pieces at a nominal cost of four per join,
+the resulting \emph{capped length}
+\[
+  L_c = 6+\big(\text{sum of retained edge costs}\big)+4(p-1)
+\]
+is at most the true word length, hence at most $871$.  We stress that $L_c$ is
+a bookkeeping functional bounding the word length from below; a join at nominal
+cost four need not correspond to an actual cost-four overlap.
+
+Now decompose the cover into maximal runs of cost-one edges.  A cost-one run
+lies inside one cyclic class, and an acyclic selection uses at most five of a
+class's six rotation edges; writing the number of selected cost-one edges as
+$600-r$ leaves $120+r$ runs.  The proper cost-two edges join these runs into
+$q$ chains, and the cost-three edges join the chains into the $p$ paths.  If
+$x_i$ is the number of retained cost-$i$ edges, then
+\begin{equation}\label{eq:xi}
+  x_1=600-r,\qquad x_2=120+r-q,\qquad x_3=q-p,
+\end{equation}
+and therefore
+\begin{equation}\label{eq:Lc}
+  L_c = 6+x_1+2x_2+3x_3+4(p-1)=842+r+q+p .
+\end{equation}
+We call $\ell=120+r+q+p$ the \emph{loss}; by \eqref{eq:Lc} the hypothesis
+$L_c\le871$ is exactly
+\begin{equation}\label{eq:loss}
+  \ell\le149,\qquad\text{equivalently}\qquad r+q+p\le29 .
+\end{equation}
+
+\section{The orbit inequality and the frontier}\label{sec:frontier}
+
+Let $S$ be the set of starts of the $120+r$ cost-one runs, so $|S|=120+r$.
+Since each cyclic class loses at least one rotation edge, every class meets
+$S$.  Reading the run-starts of a class in cyclic $\RR$-order as
+$s_1,\dots,s_j$, let $A$ act on that class as the $j$-cycle
+$(s_1\,s_2\,\cdots\,s_j)$; doing this in every class defines a permutation $A$
+of $S$.  Its cycles are the $120$ classes, and a transposition factorization of
+$A$ has length
+\begin{equation}\label{eq:Alen}
+  \sum_{\text{classes}}(j-1)=|S|-120=r .
+\end{equation}
+
+Let $M$ be the number of insertion blocks that meet $S$, and let $U$ be their
+union, a set of $5M$ states.  Form a multigraph $Q$ on these $M$ blocks whose
+$r$ edges are the transpositions of a fixed factorization of $A$, each edge
+joining the blocks of the two states it swaps.  Write $k$ for the number of
+connected components of $Q$.
+
+\begin{lemma}[Orbit inequality]\label{lem:orbit}
+The cheap-cover parameters satisfy
+\begin{equation}\label{eq:orbit}
+  r+q\ge 24+\ceil{r/5}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The components of $Q$ are exactly the orbits of $\langle\FF,A\rangle$ acting on
+$U$: within a block $\FF$ links all five states, and each factor transposition
+links the two states it swaps, so both descriptions generate the same
+equivalence relation.  Since $r$ edges join $M$ vertices into at least $M-r$
+components,
+\begin{equation}\label{eq:Mk}
+  M-k\le r .
+\end{equation}
+Next we locate the chains.  If $s$ is a run-start with successor $A(s)$ in its
+class, the run beginning at $s$ ends at $\RR^{-1}A(s)$, whose proper cost-two
+successor is $\FF(A(s))$.  Hence consecutive runs of a chain follow the
+permutation
+\begin{equation}\label{eq:T}
+  \TT=\FF A
+\end{equation}
+(read right to left: first $A$, then $\FF$), broken only where a cost-two edge
+is absent.  Every $\TT$-orbit lies in a single component of $Q$, and the $q$
+chains meet all $k$ components, so $k\le q$.  Finally, $S\subseteq U$ has
+$|S|=120+r$ while $|U|=5M$, so $120+r\le 5M\le 5(r+q)$ by \eqref{eq:Mk} and
+$k\le q$.  Rearranging and taking ceilings gives \eqref{eq:orbit}.
+\end{proof}
+
+Combining \eqref{eq:loss}, \eqref{eq:orbit}, and the constraints
+$p\ge1$, $q\ge p$ leaves exactly $115$ integer triples $(r,q,p)$; grouped by
+loss $\ell\in\{145,\dots,149\}$ their counts are $1,7,18,34,55$.  We may
+restrict to the largest loss.
+
+\begin{lemma}[Frontier reduction]\label{lem:frontier}
+If some cover satisfies $\ell\le149$, then deleting cost-three edges produces a
+cover with
+\begin{equation}\label{eq:frontier}
+  r+q+p=29 .
+\end{equation}
+So it suffices to exclude the $55$ profiles with $r+q+p=29$.
+\end{lemma}
+
+\begin{proof}
+Put $d=29-(r+q+p)=149-\ell\ge0$.  By \eqref{eq:orbit} and $p\ge1$ we have
+$0\le r\le20$, and then
+\[
+  x_3-d=(q-p)-d=r+2q-29\ge 19+2\ceil{r/5}-r\ge 7 ,
+\]
+so at least $d$ cost-three edges are present.  Delete $d$ of them: each
+deletion breaks one path into two, raising $p$ by one and $L_c$ by one while
+preserving \eqref{eq:xi}.  After $d$ deletions $r+q+p=29$ and $L_c\le871$
+still.  On this frontier $q=29-r-p$, and \eqref{eq:orbit} gives
+$p\le5-\ceil{r/5}$.  The admissible values of $p$ are $5,4,3,2,1$ as $r$ ranges
+over $\{0\}$, $\{1,\dots,5\}$, $\{6,\dots,10\}$, $\{11,\dots,15\}$,
+$\{16,\dots,20\}$, giving $5+5(4+3+2+1)=55$ profiles.
+\end{proof}
+
+\section{The defect equation}\label{sec:registry}
+
+We now attach structural meaning to the $55$ frontier profiles.  Recall
+$M\ge24$ from $120+r\le5M$.  A state of $U\setminus S$ is a \emph{hole}; the
+number of holes is
+\[
+  u=|U\setminus S|=5M-|S|=5(M-24)-r .
+\]
+Set
+\begin{equation}\label{eq:mabeta}
+  m=M-24,\qquad a=r-(M-k),\qquad b=q-k,\qquad \eta=p-1 .
+\end{equation}
+Each of these is a nonnegative integer, by \eqref{eq:Mk}, $k\le q$, and
+$p\ge1$; note $u=5m-r$ and $k=24+m-r+a$.  Substituting into the frontier
+identity \eqref{eq:frontier} and simplifying gives the \emph{defect equation}
+\begin{equation}\label{eq:defect}
+  D:=m+a+b+\eta=4 .
+\end{equation}
+
+To pin down $b$ we use one classical fact about pairs of permutations.  For a
+permutation $\sigma$ of a finite set, let $\cyc(\sigma)$ be its number of
+cycles, fixed points included.
+
+\begin{lemma}[Genus of a permutation pair]\label{lem:euler}
+Let $P,Q$ be permutations of a finite set $E$, and let $k$ be the number of
+orbits of $\langle P,Q\rangle$.  Then
+\begin{equation}\label{eq:euler}
+  \cyc(P)+\cyc(Q)+\cyc(PQ)=|E|+2k-2g
+\end{equation}
+for a unique integer $g\ge0$.
+\end{lemma}
+
+\begin{proof}
+Define $g$ by \eqref{eq:euler}; we check it is a nonnegative integer.  Since
+$\operatorname{sgn}(\sigma)=(-1)^{|E|-\cyc(\sigma)}$ and $\operatorname{sgn}$ is
+a homomorphism, $\operatorname{sgn}(PQ)=\operatorname{sgn}(P)\operatorname{sgn}(Q)$
+gives $\cyc(P)+\cyc(Q)+\cyc(PQ)\equiv|E|\pmod 2$, so $2g$ is even and $g$ is an
+integer.  That $g\ge0$ is the classical nonnegativity of the genus of a pair of
+permutations: the triple $(P,Q,(PQ)^{-1})$ has product the identity, hence is a
+$3$-constellation, and \eqref{eq:euler} is its Euler relation summed over the
+$k$ orbits, with $g$ the (nonnegative) genus~\cite{Jacques1968,LandoZvonkin2004}.
+\end{proof}
+
+\begin{remark}
+Formula \eqref{eq:euler} is the only place where the earlier manuscript leaned
+on a ribbon-graph orientation that was never made precise.  We now simply
+invoke the classical genus bound.  The formal development is self-contained on
+this point: it proves $g\ge0$ outright, with no reference to a surface, through
+a fixed-space inequality in finite-dimensional linear algebra for the fixed
+spaces of $P$, $Q$, and $PQ$.
+\end{remark}
+
+Extend $A$ to $U$ by fixing every hole.  Then $A$ has one cycle per cyclic
+class together with $u$ fixed holes, and $\FF$ has one cycle per touched block,
+so
+\begin{equation}\label{eq:cFA}
+  \cyc_U(\FF)=M,\qquad \cyc_U(A)=120+u,
+\end{equation}
+where $\cyc_U$ counts cycles of the restriction to $U$.  The orbits of
+$\langle\FF,A\rangle$ are the $k$ components of $Q$.  Applying
+Lemma~\ref{lem:euler} to $\FF,A$ and simplifying with \eqref{eq:mabeta} and
+\eqref{eq:cFA} yields
+\begin{equation}\label{eq:cT}
+  \cyc_U(\TT)=k+a-2g\qquad(g\ge0,\ a\ge2g).
+\end{equation}
+The bound $a\ge2g$ holds because every $\TT$-cycle meets $S$---a cycle of holes
+alone would be an untouched block, which $U$ excludes---so each of the $k$
+components carries at least one $\TT$-cycle and $\cyc_U(\TT)\ge k$.  Deleting
+holes and absent cost-two edges cuts the $\TT$-cycles into the $q$ chains; if
+\begin{equation}\label{eq:h}
+  h=q-\cyc_U(\TT)\ge0
+\end{equation}
+counts the extra cuts, then combining \eqref{eq:mabeta}, \eqref{eq:cT}, and
+\eqref{eq:h} gives
+\begin{equation}\label{eq:b}
+  b=a-2g+h .
+\end{equation}
+
+The defect equation \eqref{eq:defect}, the relation \eqref{eq:b}, and the
+inequalities $a\ge2g$, $a\le r\le 5m$ (with $r=0$ forced when $m=0$) form a
+finite system.  Enumerating its solutions gives the $21$ families listed in
+Table~\ref{tab:registry}; including the admissible values of $r$ splits these
+into $152$ cases.
+
+\begin{longtable}{@{}r l l r p{5.4cm}@{}}
+\caption{The complete defect-four registry.  A tuple is
+$(a,b,\eta;g,h)$; the last column names the argument that eliminates the
+family in Section~\ref{sec:elimination}.}\label{tab:registry}\\
+\toprule
+$m$ & tuple & admissible $r$ & cases & elimination\\
+\midrule
+\endfirsthead
+\toprule
+$m$ & tuple & admissible $r$ & cases & elimination\\
+\midrule
+\endhead
+0 & $(0,0,4;0,0)$ & $0$ & 1 & block coarsening\\
+0 & $(0,1,3;0,1)$ & $0$ & 1 & block coarsening\\
+0 & $(0,2,2;0,2)$ & $0$ & 1 & block coarsening\\
+0 & $(0,3,1;0,3)$ & $0$ & 1 & block coarsening\\
+0 & $(0,4,0;0,4)$ & $0$ & 1 & block coarsening\\
+1 & $(0,0,3;0,0)$ & $0$--$5$ & 6 & four-trail capacity\\
+1 & $(0,1,2;0,1)$ & $0$--$5$ & 6 & four-trail capacity\\
+1 & $(0,2,1;0,2)$ & $0$--$5$ & 6 & four-trail capacity\\
+1 & $(0,3,0;0,3)$ & $0$--$5$ & 6 & four-trail capacity\\
+1 & $(1,1,1;0,0)$ & $1$--$5$ & 5 & four-trail capacity\\
+1 & $(1,2,0;0,1)$ & $1$--$5$ & 5 & four-trail capacity\\
+1 & $(2,0,1;1,0)$ & $2$--$5$ & 4 & four-trail capacity\\
+1 & $(2,1,0;1,1)$ & $2$--$5$ & 4 & four-trail capacity\\
+2 & $(0,0,2;0,0)$ & $0$--$10$ & 11 & reset bound; sharp templates\\
+2 & $(0,1,1;0,1)$ & $0$--$10$ & 11 & one-mark capacity\\
+2 & $(0,2,0;0,2)$ & $0$--$10$ & 11 & two-mark capacity\\
+2 & $(1,1,0;0,0)$ & $1$--$10$ & 10 & two-trail (planar) capacity\\
+2 & $(2,0,0;1,0)$ & $2$--$10$ & 9 & one-trail (genus-one) capacity\\
+3 & $(0,0,1;0,0)$ & $0$--$15$ & 16 & reset bound; sharp pairs, payload\\
+3 & $(0,1,0;0,1)$ & $0$--$15$ & 16 & one-mark capacity\\
+4 & $(0,0,0;0,0)$ & $0$--$20$ & 21 & capacity; skeleton; payload\\
+\bottomrule
+\end{longtable}
+
+\noindent The $152$ cases are what remain to be excluded.  Nothing about the
+hypothetical word beyond its normalized cheap cover has entered.
+
+\section{Coarsening: from covers to rows}\label{sec:rows}
+
+The reductions so far replaced the $720$-vertex path by a handful of integer
+parameters.  We now attach to each cover a concrete finite object---a short
+list of cyclic intervals with bookkeeping data---and prove that a genuine cover
+always produces one.  Sections~\ref{sec:finite}--\ref{sec:elimination} then
+show, case by case, that no such object exists.
+
+\subsection{Rows}
+
+Fix an oriented insertion block $B=(z,\FF z,\FF^2z,\FF^3z,\FF^4z)$.  A
+\emph{row} is a nonempty cyclic interval of $B$,
+\begin{equation}\label{eq:row}
+  I=(\FF^{j}z,\FF^{j+1}z,\dots,\FF^{j+\lambda-1}z),\qquad 1\le\lambda\le5 .
+\end{equation}
+There are $144\cdot5\cdot5=3600$ oriented rows.  To each row we attach its
+block, the set of cyclic classes of its $\lambda$ states, and two ordered
+triples: the \emph{head} $\alpha(I)$, the first three symbols of its first
+state, and the \emph{tail} $\beta(I)$, the last three symbols of $\RR^{-1}$
+applied to its last state.  Two rows $I,J$ are \emph{compatible}, written
+$I\rightsquigarrow J$, when
+\begin{equation}\label{eq:compat}
+  \beta(I)=\alpha(J);
+\end{equation}
+this is precisely the condition for a cost-three overlap between the chains the
+rows represent, once each start is expanded through its cost-one run.  A direct
+computation, phasing $B$ so its first state is $(a,b,c,d,e,z)$, gives the head
+and tail of a row of each length:
+\begin{equation}\label{eq:endpoints}
+\begin{array}{c|ccccc}
+\lambda & 1 & 2 & 3 & 4 & 5\\ \hline
+\alpha\to\beta & abc\to cde & abc\to dea & abc\to eab & abc\to abc & abc\to bcd
+\end{array}
+\end{equation}
+In particular a length-four row is a loop in the compatibility graph.
+
+We classify rows by length.  A row of length five is \emph{full}; a row of
+length four (one hole) is a \emph{loop}; a row of length at most three (two or
+more holes) is a \emph{reset}.  A loop, being a genuine loop in the
+compatibility graph, may be removed from a trail and reinserted later without
+affecting compatibility.
+
+\subsection{Surgery}
+
+A $\TT$-cycle of a real cover need not sit inside one block; it visits several
+blocks, punctuated by runs of holes.  The next two lemmas let us replace each
+cycle by a single representative row without losing the information we track.
+
+\begin{lemma}[Complementary rows]\label{lem:distinguished}
+Let $C$ be a cycle of $\TT$ in $U$.
+\begin{enumerate}[(i)]
+\item Every maximal run of holes on $C$ lies in a single block.
+\item Cutting $C$ along such a run leaves a chain whose head and tail triples
+  coincide with those of the complementary row of that block.
+\item If $C$ has no holes, cutting it after any state gives the same conclusion
+  with a full row.
+\item Complementary rows from different components of $Q$ have distinct blocks,
+  and the \emph{selected} states of such rows lie in disjoint cyclic classes.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+On a hole, $A$ is the identity, so $\TT=\FF$ advances within one block until the
+next selected state; this gives (i).  If a run consists of $d$ holes starting
+at $x$, its states are $x,\FF x,\dots,\FF^{d-1}x$ and the complementary row is
+$(\FF^{d}x,\dots,\FF^{4}x)$ of length $5-d$.  At each selected state the
+transition $\TT=\FF A$ of \eqref{eq:T} matches the block's internal step, so
+the head and tail of the cut chain equal $\alpha$ and $\beta$ of that row,
+proving (ii); the hole-free case (iii) is the same computation with an
+artificial cut and a full row.  For (iv), a block belongs to the component
+containing its states; and if a selected state of one row shared a cyclic class
+with a selected state of another, those two states would be joined by $A$
+within that class, forcing the rows into the same component of $Q$.  (The claim
+is made for selected states only: a hole in the interval---a concealed position
+of another gap---may share a class with another component, which is why the
+certificate below tracks only the visible mask.)
+\end{proof}
+
+\begin{lemma}[Surgery]\label{lem:surgery}
+Let two cyclically adjacent chains of one $\TT$-cycle have rows
+$I:A_0\to B_0$ and $J:A_1\to B_1$.  If $I,J$ lie on different trails, or in
+this order on one trail, then replacing them by a single row $A_0\to B_1$
+increases the number of compatible trails by at most one.  Among the
+cyclically adjacent pairs of any cycle, at least one has this property.
+\end{lemma}
+
+\begin{proof}
+Write the trails as $P\,I\,S$ and $Q\,J\,R$ and replace them by $P\,(A_0\to
+B_1)\,R$ together with the nonempty parts of $S$ and $Q$: two trails become at
+most three, and compatibility uses only the outer endpoints $A_0,B_1$.  If $I$
+and $J$ lie on one trail $P\,I\,W\,J\,R$, replace it by $P\,(A_0\to B_1)\,R$
+and, if nonempty, $W$: one trail becomes at most two.  Finally, list the
+chains of the cycle as $e_0,\dots,e_{c-1}$ cyclically; were every adjacent pair
+unusable, they would all lie on one trail in a strict cyclic order
+$e_1<e_0<e_{c-1}<\dots<e_1$, which is impossible.
+\end{proof}
+
+\subsection{The coarsened certificate}
+
+Iterating Lemma~\ref{lem:surgery} across a cycle, then keeping one cycle per
+component of $Q$ and deleting the rest, collapses the whole cover to one row
+per component.  The bookkeeping---how many trails, how many holes, how much
+information the collapse conceals---is exactly captured by the following
+object.  Here a \emph{marked row} is a row together with a set of
+\emph{omitted} interior positions, thought of as concealed holes; its
+\emph{visible} classes are the cyclic classes of its non-omitted positions, and
+its \emph{charge} is $(5-\lambda)+(\text{number of omitted positions})$.
+
+\begin{definition}[Coarsened certificate]\label{def:cert}
+For nonnegative integers $(k,\tau,u,b)$, a \emph{coarsened certificate} is a
+list of $k$ marked rows arranged on at most $\tau$ trails so that
+\begin{enumerate}[(C1)]
+\item consecutive rows on a trail are compatible;
+\item the $k$ rows have pairwise distinct blocks and pairwise disjoint sets of
+  visible cyclic classes;
+\item the total charge is at most $u$;
+\item the omitted positions form at most $b$ runs in all, each a strictly
+  interior contiguous block of its row, at most one per row unless the row has
+  the pattern selected--hole--selected--hole--selected.
+\end{enumerate}
+A certificate is a \emph{forest certificate} if it has no omitted positions and
+its total charge equals $u$; such a certificate additionally carries a set of
+$r-a$ \emph{payload} blocks, disjoint from the $k$ row blocks, whose union
+meets every cyclic class not visible among the rows.
+\end{definition}
+
+\begin{proposition}[Bridge]\label{prop:bridge}
+Every cheap cover realizing a case of Table~\ref{tab:registry} yields a
+coarsened certificate with parameters
+\[
+  k=24+m-r+a,\qquad \tau=\eta+1+b,\qquad u=5m-r ,
+\]
+of at least one of three kinds:
+\begin{enumerate}[(i)]
+\item it has an omitted run;
+\item its total charge is at most $u-1$; or
+\item it is a forest certificate.
+\end{enumerate}
+When $b=0$, only \textup{(iii)} can occur.
+\end{proposition}
+
+\begin{proof}
+Apply Lemma~\ref{lem:surgery} to each $\TT$-cycle until one row remains per
+cycle; this uses $h=q-\cyc_U(\TT)$ merges and, with the $\cyc_U(\TT)-k=a-2g$
+extra cycles deleted, leaves the surviving rows on at most $p+h+(a-2g)=\eta+1+b$
+trails, by \eqref{eq:cT} and \eqref{eq:b}.  Keeping the row of one cycle per
+component gives $k$ rows, one per component, so (C1) and the trail bound hold,
+and (C2) is Lemma~\ref{lem:distinguished}(iv) applied to the visible (selected)
+classes.  Each row's charge counts the holes of its block inside the
+represented interval; distinct blocks make these holes distinct, so the total
+charge is at most the hole count $u=5m-r$, giving (C3).
+
+For (C4) and the trichotomy, classify the $b=q-k$ \emph{hidden} gaps---the
+$\TT$-gaps not chosen as cuts.  A gap with no hole is \emph{artificial}.
+\emph{If some genuine hidden gap lies in a represented block}, its holes form a
+strictly interior omitted run---at most two per five-position row, in the
+stated alternating pattern when two, since three interior holes cannot
+fit---so the certificate has an omitted run, case~(i); each omitted run maps
+injectively to a hidden gap, so there are at most $b$ of them, giving (C4).
+\emph{Otherwise, if some genuine hidden gap lies in an unrepresented block}, its
+hole is charged to $u$ but to no row, so the total charge is at most $u-1$,
+case~(ii); here there are no omitted runs.  \emph{Otherwise every hidden gap is
+artificial}: every hole then lies in a retained cut, the total charge is
+exactly $u$, no positions are omitted, and the certificate is a forest
+certificate, case~(iii).  Its payload blocks are the $M-k=r-a$ touched blocks
+that are not row blocks; any class invisible in the rows has a run-start in one
+of them, since a represented block contributes all of its selected classes.
+When $b=0$ there are no hidden gaps, so case~(iii) holds.
+\end{proof}
+
+Definition~\ref{def:cert} and Proposition~\ref{prop:bridge} are the ``one
+object'' that an earlier draft only assembled implicitly across several
+lemmas; making it a single structure is what let the bridge be verified in
+full.  Because a certificate records only visible classes and lets concealed
+ones collide freely, every certificate is a \emph{relaxation} of the covers it
+represents: an exhaustive search that finds no certificate with given
+parameters has excluded every corresponding cover.
+
+\section{Finite capacities}\label{sec:finite}
+
+All remaining work is an analysis of how many rows a compatible trail can
+carry.  Every search below runs over the fixed pool of $3600$ rows, extending a
+partial trail by a compatible row whose block and visible classes are unused;
+fixing the first state to $123456$ costs nothing, since relabelling the
+alphabet acts freely on an oriented state.  Two facts bound full rows sharply.
+
+\begin{lemma}[Full-block successor]\label{lem:G}
+For a full block with first state $P=(a,b,c,d,e,z)$, the unique full block
+compatible with it and disjoint in cyclic classes has first state
+\[
+  \GG(P)=(b,c,d,a,e,z),
+\]
+and $\GG$ has order four.
+\end{lemma}
+
+\begin{proof}
+The tail of the given block fixes three symbols of the next block's first
+state; of the six ways to order the remaining three, exactly one gives a
+disjoint five-class mask, namely $\GG(P)$.  Applying $\GG$ four times returns
+to $P$, and the four images are distinct.
+\end{proof}
+
+Consequently a maximal run of \emph{consecutive} full rows has length at most
+four; a nonfull row resets the $\GG$-recurrence, so a trail with resets may
+carry more full rows in total (as the table below records).  This
+consecutive-run bound is the only structural pruning rule the searches use
+beyond compatibility and disjointness, and it too is proved exhaustively.
+
+To handle holes we tabulate one capacity function.  Erase the loops from a
+trail and let it have $X$ reset rows with total hole weight $H$; write
+$c(X,H)$ for the largest possible number of full rows.  Exhausting the row
+system computes $c(X,H)$ on the range the proof needs
+(Appendix~\ref{app:finite-tables}); every entry is realized by an explicit
+trail and the query for one more full row is empty.  Restoring the erased loops
+freely (a trail with $u$ holes has $u-H\ge0$ of them in loops, so $H\le u$) then
+gives the component capacity
+\begin{equation}\label{eq:B}
+  B(u)=\max_{X,\ H\le u}\{c(X,H)+X+u-H\},
+\end{equation}
+whose values for $u=0,\dots,20$ are
+\begin{equation}\label{eq:Bvals}
+  B(u)=4,5,7,8,10,11,12,13,14,15,16,17,19,20,22,23,24,25,26,27,28 .
+\end{equation}
+Because loop restoration is free in \eqref{eq:B}, $B(u)$ is a valid upper bound
+on the rows of any single trail carrying $u$ holes, not necessarily the exact
+capacity.  The convolution
+\begin{equation}\label{eq:C4}
+  C_4(u)=\max_{u_1+\dots+u_4=u}\sum_{i=1}^4 B(u_i)=16,17,19,20,22,23
+  \qquad(u=0,\dots,5)
+\end{equation}
+bounds the rows on four trails.
+
+For the cases with a small number of holes it is cleaner to use an amortized
+form.
+
+\begin{lemma}[Reset capacity]\label{lem:reset}
+If $\kappa$ rows lie on $\tau$ trails and the total hole weight of their reset
+rows is $u\le10$, then
+\begin{equation}\label{eq:reset}
+  \kappa\le 4\tau+\floor{3u/2}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+With $X$ resets, $J$ erased loops, and $N_5$ full rows per trail, the local
+phase bound is $N_5\le4\tau+2X$, so $\kappa\le4\tau+3X+J$; since $2X+J\le u$,
+maximizing gives \eqref{eq:reset}.  The hypothesis $u\le10$ keeps $X\le5$, the
+audited range of the phase bound.
+\end{proof}
+
+Two refinements handle concealed holes.  A \emph{marked} trail allows omitted
+positions, charged to the hole budget but permitted to collide; the resulting
+capacities never exceed $B$ and are tabulated in
+Appendix~\ref{app:finite-tables}.  For the one-mark arguments we let a special
+row carry a strictly interior omitted run and define $\Phi(c,w,x)$ to be the
+largest full-row count of a marked trail whose special row has charge $c$,
+whose ordinary resets have total hole weight $w$, and which has $x$ ordinary
+resets; the feasible triples with $c+w\le15$ are enumerated exhaustively, each
+with a witness and an empty next-threshold query.
+
+\begin{remark}
+One hypothesis is implicit in the phrase ``complementary row'': the represented
+interval must be nonempty, i.e.\ a cycle-cut leaves at most four holes, $H\le4$.
+A run of five holes would be an untouched block, which $U$ excludes, so the
+condition holds automatically; but it is a genuine hypothesis of the capacity
+statements and the formalization states it explicitly.
+\end{remark}
+
+\section{Elimination of the registry}\label{sec:elimination}
+
+We eliminate the families of Table~\ref{tab:registry} in increasing $m$.
+Throughout, $k=24+m-r+a$ rows must fit on $\tau=\eta+1+b$ trails within the
+hole budget $u=5m-r$, and a certificate exists only if the relevant capacity is
+at least $k$.  By Proposition~\ref{prop:bridge} a realizing cover produces a
+certificate of one of three kinds, and we dispatch them uniformly: kind~(i) is
+met by the marked-row capacities at budget $u$; kind~(ii) by those same bounds
+at budget $u-1$, which are no larger; and kind~(iii), a forest certificate, by
+the unmarked capacity at budget $u$---which, when $a=0$, is exactly the forest
+family of the same $m$ (identical $k,\tau,u$), already eliminated at the head of
+that block.  We spell out only the binding bound for each family.
+
+\subsection*{The hole-free slice $m=0$}
+
+Here $M=24$, $r=a=0$, so $A$ is the identity, $\TT=\FF$, and the $24$ touched
+blocks exactly cover the $120$ cyclic classes.  The defect equation gives
+$p+b=5$, and surgery leaves $24$ full rows on at most $p+b=5$ trails.  Every
+row here is full, so each trail is a single run of consecutive full rows and
+holds at most four by Lemma~\ref{lem:G}; thus $24\le4\cdot5=20$, a
+contradiction.  This clears all five $m=0$ families at once.
+
+\subsection*{The $m=1$ families}
+
+Now $u=5-r$ and $k=25-r+a=20+u+a\ge20+u$, while $\tau=\eta+1+b=4-a\le4$ and at
+most $b\le3$ marks occur.  A certificate would need $k$ rows on at most four
+marked trails, so $k\le C_4(u)$.  But by \eqref{eq:C4},
+\[
+  C_4(u)=16,17,19,20,22,23<20+u\le k\qquad(u=0,\dots,5),
+\]
+so no certificate exists.  All eight $m=1$ families---$42$ cases---are
+impossible.
+
+\subsection*{The $m=2$ families}
+
+There are five families.  For the forest family $(a,b,\eta;g,h)=(0,0,2;0,0)$ we
+have $k=26-r$, $u=10-r$, and $\tau\le3$.  Lemma~\ref{lem:reset} is strict for
+$3\le r\le10$.  For $r\in\{0,1,2\}$ the reset bound is tight, and the exact
+enumeration forces one of the histograms
+\[
+\begin{array}{c|c|c}
+r & (k,u) & (X,J,N_5)\\\hline
+0 & (26,10) & (5,0,21)\ \text{or}\ (4,2,20)\\
+1 & (25,9) & (4,1,20)\\
+2 & (24,8) & (4,0,20)
+\end{array}
+\]
+The exact one-trail full capacities for $x=0,\dots,5$ length-three resets are
+$4,6,8,8,10,10$.  For $r=0$ the loop histogram admits no compatible class-disjoint
+insertion, and the no-loop histogram reduces to four normalized template
+triples whose second images number $20,20,19,19$ with no third image; for
+$r=1$ none of the $24$ loop gaps admits an insertion; for $r=2$ the unique
+surviving base form has eight covers using $112$ classes in $24$ blocks, and no
+forest expansion---one three-block component or two two-block components---covers
+the eight missing classes.  So the forest family is empty.  (These sharp
+templates are recorded in Appendix~\ref{app:templates}.)
+
+For the one-mark family $(0,1,1;0,1)$ a single broken $\TT$-cycle has two gaps;
+surgery leaves at most three trails, one carrying a special row.  With
+$\Phi(c,w,x)$ as above,
+\begin{equation}\label{eq:phi1}
+  k\le \Phi(c,w,x)+9+x+\floor{3(u-c-w)/2},
+\end{equation}
+because the two ordinary trails hold at most $8+2X$ full rows and, after
+counting resets and erased loops with $2X+J\le u-c-w$, contribute at most
+$8+3X+J\le8+\floor{3(u-c-w)/2}$ rows beyond the special one.  The right side of
+\eqref{eq:phi1}, maximized over feasible $(c,w,x)$ for each $r$, equals
+$23,22,20,19,17,16,13,12$ for $r=2,\dots,9$ and is vacuous for $r=10$, all
+below $k=26-r$; for $r\in\{0,1\}$ every equality trail would force the omitted
+run to an endpoint, contradicting strict interiority.  An off-block hidden gap
+lowers the effective budget and only helps; an artificial gap returns the
+already-excluded forest family.  So this family is empty, and the strictly
+interior values of $\Phi$ close it at every $r$, with no separate endpoint
+analysis.
+
+The two-mark family $(0,2,0;0,2)$ has either one cycle with three gaps or two
+cycles with two gaps each; two applications of Lemma~\ref{lem:surgery} leave at
+most three trails.  With no represented mark, a genuine off-block gap gives
+$u_{\mathrm{eff}}\le u-1$ and $k\le12+\floor{3u_{\mathrm{eff}}/2}<26-r$ for all
+feasible $r$, while two artificial gaps return the forest family.  With one
+mark the previous one-mark relaxation applies; with two marks the search
+includes two special rows and the unique doubly marked pattern, and the
+same-trail bounds $5,7,8,10,11,13,14,16,17$ for hole weights $2,\dots,10$
+convolve strictly below $k$ except for a putative $r=0$ equality again forced
+to endpoints.  So this family is empty.
+
+The two topological families remain.  In the planar family $(1,1,0;0,0)$,
+\eqref{eq:cT} gives one component with two $\TT$-cycles, so the rows lie on at
+most two trails with at most one mark; the two-trail capacities
+$8,9,11,12,14,15,17,18,20,21$ and the more permissive three-trail one-mark
+capacities $-,12,13,16,17,19,20,22,23,25$ (for $u=0,\dots,9$, the dash marking
+the impossible zero-hole case) are both below $k=17+u$.  In the genus-one family $(2,0,0;1,0)$ every component already has
+one cycle on the single trail, the rows are honest, and $B(u)<18+u=k$ for
+$0\le u\le8$.  So both topological families are empty.
+
+\subsection*{The $m=3$ families}
+
+For the forest family $(0,0,1;0,0)$ we have $u=15-r$, $k=27-r$, $\tau\le2$; the
+reset bound is strict for $8\le r\le15$.  For $0\le r\le7$ the convolution of
+\eqref{eq:Bvals} equals $k$, so both trails must be equality templates.  The
+number of normalized equality trails for $u=0,\dots,15$ is
+\[
+  1,0,1,0,1,0,0,2,2,20,28,10,4,0,2,0 ,
+\]
+and after relabelling the second trail, class- and block-disjoint pairs survive
+only at $r=4$ and $r=7$ (four and nineteen pairs).  A forest expansion would
+need $r$ blocks to cover the $4r$ missing classes; the relaxed incidence search
+finds no cover for any of the $23$ pairs.  So the forest family is empty.
+
+For the one-mark family $(0,1,0;0,1)$, surgery leaves at most two trails and
+\begin{equation}\label{eq:phi2}
+  k\le\Phi(c,w,x)+x+1+B(u-c-w) ,
+\end{equation}
+using that erasing loops on the special trail and restoring them into $B$ is
+valid because $B(t+1)\ge B(t)+1$ throughout \eqref{eq:Bvals}.  This is the
+represented-mark bound, kind~(i); its maxima for $r=0,\dots,14$ are
+$26,25,24,23,22,21,20,18,17,15,14,12,11,9,8$, each below $k=27-r$, and $r=15$
+is vacuous.  An off-block hidden gap instead lowers the budget to $u-1$
+(kind~(ii)) and only tightens the bound, while an artificial gap gives a forest
+certificate with the same $(k,\tau,u)$ as the $m=3$ forest family (kind~(iii)),
+already excluded.  So this family is empty.
+
+\subsection*{The $m=4$ family}
+
+Here $p=1$, $u=20-r$, and $k=28-r=8+u$.  The one-trail bound
+\eqref{eq:Bvals} is strict for $7\le r\le20$.  For $0\le r\le6$ every numerical
+equality has the single reset/full skeleton
+\[
+  \bits{5553553552552553553555},
+\]
+realized by exactly two normalized trails.  For $0\le r\le5$ at least one loop
+is required, but none of the $23$ gaps of either trail admits one; at $r=6$ the
+loop-free trail exposes $96$ classes in $22$ blocks, and no six-block payload
+covers the $24$ missing classes.  So the last family is empty.
+
+\subsection*{Conclusion of the lower bound}
+
+The five eliminations above, distributed over the $r$-values of the $21$
+families, account for all $152$ cases; the coverage counts
+\[
+\begin{array}{c|rrrrrrrrrrr}
+\text{group} & m0 & m1 & m2\,r0 & m2\,r12 & m2b1 & m2b2 & m2\text{-top} & m3b1 & m3\text{-sharp} & m4 & \text{reset}\\
+\hline
+\text{cases} & 5 & 42 & 1 & 2 & 11 & 11 & 19 & 16 & 8 & 1 & 36
+\end{array}
+\]
+sum to $152$.  Hence no frontier cover exists; by Lemma~\ref{lem:frontier} no
+cover with $\ell\le149$ exists; and by Lemmas~\ref{lem:path} and
+\ref{lem:normalization} no superpermutation of length at most $871$ exists.
+Therefore
+\begin{equation}\label{eq:lower}
+  s(6)\ge872 .
+\end{equation}
+
+\section{The length-872 construction}\label{sec:upper}
+
+Appendix~\ref{app:witness} prints an explicit word $W$ of length $872$.  A
+direct scan of its $867$ length-six windows finds exactly $720$ permutations,
+all distinct, so $W$ is a superpermutation and
+\begin{equation}\label{eq:upper}
+  s(6)\le872 .
+\end{equation}
+A word of length $872$ was first exhibited by Houston~\cite{Houston2014}; the
+particular word above is the one produced by the reconstruction described
+next, and the scan is all the upper bound requires.  Combining \eqref{eq:lower}
+and \eqref{eq:upper} proves Theorem~\ref{thm:main}.
+
+For reproducibility the supplement also rebuilds $W$ from the maps $\RR$ and
+$\FF$ rather than reading it from storage.  It enumerates the exact covers of
+the $120$ cyclic classes by $24$ insertion blocks---there are $10{,}068$ of
+them, in $29$ orbits under relabelling---and, in canonical order, adds five
+further blocks while keeping the block/class incidence a forest.  The first
+phase-compatible extension has $29$ blocks and $145$ selected orientations.  On
+them the first-return map $A$ makes $\TT=\FF A$ a permutation with cycle
+lengths $130,5,5,5$; joining the four cycles by three cost-three overlaps and
+expanding each orientation through its rotation run yields a Hamiltonian route
+with edge histogram $(n_1,n_2,n_3)=(575,141,3)$ and length
+$6+575+2\cdot141+3\cdot3=872$.  The stripped word has
+$\Sha(W)=\bits{3ae234b6820a8734d1d2f342d7599b535292c344f553fd0ef8ab07448044979c}$.
+
+\section{Formal verification and reproducibility}\label{sec:repro}
+
+The proof above is short on prose but long on finite claims---capacity tables,
+template counts, incidence searches---and its credibility rests on those claims
+being exactly what the argument needs.  We have therefore formalized the whole
+proof, both bounds, in Lean~4~\cite{Lean4} over
+\texttt{mathlib}~\cite{Mathlib2020}, rather than relying on an external script.
+
+\subsection*{What is proved}
+
+The development derives Theorem~\ref{thm:main} as a single Lean theorem
+(\texttt{main\_theorem}) with no hypotheses.  Its components mirror the
+sections above:
+
+\begin{itemize}
+\item the exact word/route equivalence of Lemma~\ref{lem:path}, including the
+  handling of repeated factors, and the weight-preserving normalization of
+  Lemma~\ref{lem:normalization} with all endpoint cases;
+\item the extraction of the parameters $r,q,p$ and the bound $r+q+p\le29$ from
+  every route of weight at most $865$;
+\item the orbit inequality \eqref{eq:orbit}, the frontier reduction, and the
+  route-specific quotient counts;
+\item the concrete first-return permutation $A$, the maps $\FF$ and
+  $\TT=\FF A$, the identity $\cyc(A)=120+u$, and the component identity
+  relating $\langle\FF,A\rangle$ to the graph $Q$;
+\item the genus formula \eqref{eq:euler}, proved from the sign homomorphism and
+  finite-dimensional linear algebra, with no orientation convention;
+\item the defect equation \eqref{eq:defect} and the reconstruction of all $21$
+  families and $152$ cases;
+\item the row model, the maps $\GG$ and the surgery lemmas, the coarsened
+  certificate of Definition~\ref{def:cert} and the bridge
+  Proposition~\ref{prop:bridge}, and the capacity, template, and payload
+  searches that empty every case.
+\end{itemize}
+
+The finite searches are carried out by \texttt{native\_decide}, which compiles
+a finite decidable proposition to native code and runs it; a positive result is
+admitted through a generated evaluation axiom, which the kernel accepts without
+re-executing the computation.  The same tactic also discharges the smaller
+finite facts used throughout the reduction (successor and orbit-cardinality
+identities, endpoint-map calculations), so evaluator trust is not confined to
+the large searches; the deductive composition itself is kernel-checked.  An
+axiom audit (\texttt{AxiomAudit.lean})
+confirms that the development contains no \texttt{sorry} and declares no
+hand-written axioms; \texttt{main\_theorem} depends only on the three axioms
+used pervasively in \texttt{mathlib}---propositional extensionality, the axiom
+of choice, and quotient soundness---together with the per-theorem evaluation
+axioms introduced by \texttt{native\_decide}.  Beyond the Lean kernel, then, the
+computational part of the proof trusts Lean's compiler and evaluator; it does
+not depend on the external replay described below.
+
+\subsection*{Corrections absorbed by the formalization}
+
+Verifying the argument turned up several places where the informal manuscript
+was imprecise; each is repaired above.  The genus formula \eqref{eq:euler} had
+been justified by an unspecified ribbon-graph orientation and is now proved
+outright (Section~\ref{sec:registry}).  The endpoint case of normalization
+(Lemma~\ref{lem:normalization}) and the natural-number subtractions defining
+$m$ and $a$ needed explicit guards, now supplied.  The ``complementary row''
+of a $\TT$-cycle is nonempty only because a cut leaves at most four holes, a
+hypothesis now stated.  Finally, the passage from a cover to its finite
+fingerprint, previously spread across several lemmas, is now the single
+coarsened certificate of Definition~\ref{def:cert}; isolating it as one object
+is what made the bridge formally provable.  None of these changed the theorem,
+and no counterexample to any claim survived once the intended hypotheses were
+added.
+
+\subsection*{Independent replay}
+
+Predating the formalization, the supplement also contains a deterministic
+verification suite in Python that replays every finite claim of the proof from
+the permutation strings---the witness scan, the surgery and cover audits, the
+$\GG$ enumeration, the capacity and template tables, and the $152$-case
+join---and terminates with a single success line.  Every count it produces
+agrees with the corresponding Lean theorem.  We regard it as independent
+corroboration; it is not part of the trust base for Theorem~\ref{thm:main},
+which rests on the Lean development alone.  The Lean sources, the axiom audit,
+the Python suite, and the witness are provided with the paper, each under a
+content-addressed digest.
+
+\section{Concluding remarks}\label{sec:concl}
+
+The proof locates the obstruction at a sharp threshold.  A superpermutation of
+length at most $871$ would have defect $D\le4$, the frontier reduction pushes
+it to $D=4$, and the length-$872$ construction sits just past the resulting
+registry.  The structural point is that cheap overlaps organize not only into
+cyclic classes---the observation behind the classical lower
+bound~\cite{AnonymousHoustonPantoneVatter2018}---but into a low-genus
+interaction between the rotation and insertion orbit systems.  Once that
+interaction is exposed, the residual objects are $3600$ short cyclic intervals
+rather than arbitrary subsets of a $720$-vertex path, which is what brings the
+computation into range.
+
+The capacity tables are specific to six symbols, but the three ingredients that
+drive the reduction---the orbit inequality, the genus defect, and the surgery
+that coarsens cycles to rows---are not.  Whether they can be pushed to $n=7$,
+where a direct search is hopeless and the gap between the best bounds is again
+small~\cite{EngenVatter2021}, seems a natural next question.
+
+\appendix
+
+\section{The explicit 872-symbol witness}\label{app:witness}
+
+The following lines form one word; the line breaks are typographical.
+
+\begin{Verbatim}[fontsize=\scriptsize,frame=single]
+432516432514635214365214356214352613452163452136452134652134562134526135
+421635421365421356421354621354261352461532465132456132451632451362451326
+451324653124563124536124531624531264531246532145632145362145326145321645
+321465324165234162534126534125634125364215346215342615342165342156342153
+642513462513426513425613425163425136425316423516423156423165423164523164
+253614235614236514236154236145236142536412534612534162354126354123654123
+564123546123541623451263451236451234651234561234516234156243156241356241
+536241563241562341652431652413652416352416532461523461524361524631524613
+526415326415236415263415264315264135261435216435214635124365124356124351
+624351264351246351426315426314526314256314265314263514623154623145623146
+523146253146235146325143625143265143256143254163254136254132654132564132
+546132543162543126543125643125463125436125432165432156432154632154362154
+32615432
+\end{Verbatim}
+
+The scan of Section~\ref{sec:upper} reports that the $867$ length-six windows
+of this word include all $720$ permutations, each once; only completeness is
+used for \eqref{eq:upper}.
+
+\section{The one-trail capacity table}\label{app:finite-tables}
+
+The values of $c(X,H)$ behind \eqref{eq:B}--\eqref{eq:Bvals} are as follows; a
+loop-erased trail has $X$ resets whose complementary holes total $H$, and
+$c(X,H)$ is the largest number of compatible full rows.  Within the range
+$H\le20$ that the proof uses, entries not listed have no feasible reset lengths.
+
+\begin{center}\small
+\begin{longtable}{@{}r p{11cm}@{}}
+\toprule
+$X$ & values $H:c(X,H)$\\
+\midrule
+0 & $0{:}4$\\
+1 & $2{:}6,\ 3{:}6,\ 4{:}6$\\
+2 & $4{:}8,\ 5{:}8,\ 6{:}8,\ 7{:}8,\ 8{:}8$\\
+3 & $6{:}8,\ 7{:}10,\ 8{:}10,\ 9{:}10,\ 10{:}10,\ 11{:}10,\ 12{:}10$\\
+4 & $8{:}10,\ 9{:}11,\ 10{:}12,\ 11{:}12,\ 12{:}12,\ 13{:}12,\ 14{:}12,\ 15{:}12,\ 16{:}12$\\
+5 & $10{:}10,\ 11{:}12,\ 12{:}14,\ 13{:}14,\ 14{:}14,\ 15{:}14,\ 16{:}14,\ 17{:}14,\ 18{:}14,\ 19{:}14,\ 20{:}13$\\
+6 & $12{:}11,\ 13{:}13,\ 14{:}16,\ 15{:}16,\ 16{:}16,\ 17{:}16,\ 18{:}16,\ 19{:}15,\ 20{:}15$\\
+7 & $14{:}12,\ 15{:}14,\ 16{:}15,\ 17{:}17,\ 18{:}17,\ 19{:}17,\ 20{:}17$\\
+8 & $16{:}12,\ 17{:}15,\ 18{:}15,\ 19{:}16,\ 20{:}16$\\
+9 & $18{:}13,\ 19{:}14,\ 20{:}15$\\
+10 & $20{:}14$\\
+\bottomrule
+\end{longtable}
+\end{center}
+
+Each entry has a witness trail and an empty query for one more full row.  For
+$X\le8$ the unweighted maxima are $4,6,8,10,12,14,16,17,18$; for $X\in\{9,10\}$
+elementary class counting gives $c(X,H)\le2X+4$.  Maximizing
+$c(X,H)+X+u-H$ over entries with $H\le u$ recovers \eqref{eq:Bvals}.
+
+\section{Sharp templates and payloads}\label{app:templates}
+
+For the sharp $m=2$ forest cases the normalized loop-erased templates are
+\[
+\begin{array}{c|c|c}
+\text{name} & \text{resets} & \text{row-length word}\\\hline
+T_2 & 2 & \bits{5553553555}\\
+T_1 & 1 & \bits{5553555}\\
+T_0 & 0 & \bits{5555}
+\end{array}
+\]
+each with a unique normalized realization.  At $r=0$ the deficient triples
+$(T_2,T_{2}^{-},T_1)$ and $(T_2,T_2,T_{1}^{-})$ (in both left/right variants)
+have second-image counts $20,20,19,19$ and no third image.  For $m=3$ the
+equality-template counts and the numbers of disjoint base pairs surviving
+relabelling are
+\[
+\begin{array}{c|rrrrrrrr}
+r & 0 & 1 & 2 & 3 & 4 & 5 & 6 & 7\\\hline
+\text{pairs} & 0 & 0 & 0 & 0 & 4 & 0 & 0 & 19
+\end{array}
+\]
+and every surviving pair fails the missing-block incidence cover.  For $m=4$
+the skeleton
+\[
+  \bits{5553553552552553553555}
+\]
+has full-segment vector $(3,2,2,2,2,2,3)$ and reset vector $(3,3,2,2,3,3)$, is
+realized by exactly two normalized trails, admits no loop insertion in any of
+its $23$ gaps, and (at $r=6$) no six-block cover of its $24$ missing classes.
+
+\section*{Acknowledgements}
+
+The formalization was carried out in Lean~4 over \texttt{mathlib}; the
+independent replay used Python and OR-Tools~\cite{Python,ORTools}.  The author
+thanks the readers who scrutinized the overlap accounting, the genus identity,
+the coarsening bridge, and the finite searches.
+
+\bibliographystyle{abbrv}
+\bibliography{references}
+
+\end{document}
