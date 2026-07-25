@@ -14,8 +14,9 @@ namespace Superperm6.Section57Closure
 
 open Superperm6
 
-/-- The sole remaining `m = 0` bridge obligation.  All route-side hypotheses
-and all finite-model consequences on either side are already verified. -/
+/-- The `m = 0` half of the lower-bound obligation, stated here without proof
+so that the split is recorded independently of it.  Proved in `M0Bridge.lean`
+as `m0CoverBridge`. -/
 def M0CoverBridge : Prop :=
   ∀ (route : List Perm6) (hroute : IsHamiltonianRoute route)
     (c : RegistryCandidate),
@@ -31,8 +32,8 @@ theorem no_realized_m0_candidate_of_bridge (hbridge : M0CoverBridge) :
   rintro ⟨route, hroute, c, hrealized, hm⟩
   exact no_m0FullTrailCover (hbridge route hroute c hrealized hm)
 
-/-- The positive-hole part of the old global admission, stated without
-claiming it is proved. -/
+/-- The positive-hole half of the same obligation, likewise stated here
+without proof.  Proved in `PositiveM.lean` as `positiveMElimination`. -/
 def PositiveMElimination : Prop :=
   ¬ ∃ (route : List Perm6) (hroute : IsHamiltonianRoute route)
     (c : RegistryCandidate),

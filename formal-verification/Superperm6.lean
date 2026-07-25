@@ -18,9 +18,11 @@ import Superperm6.LowerBoundBoundary
 import Superperm6.Main
 
 /-!
-# Formal verification of the six-symbol argument through Section 4
+# Formal verification of the six-symbol argument
 
-The files imported here separate the fully verified route-to-registry
-reduction from the one explicit lower-bound boundary that remains dependent
-on the Section 5 bridge and external Section 6--7 enumerations.
+The files imported here carry the whole proof of `s(6) = 872`: the
+route-to-registry reduction of Sections 2--4, the Section 5 cover bridge, and
+the assembly of both bounds in `Main`.  The Section 6--7 eliminations that
+close the lower bound are proved in the companion `Section57Closure` library
+and consumed by `LowerBoundBoundary`.  Nothing here is admitted.
 -/

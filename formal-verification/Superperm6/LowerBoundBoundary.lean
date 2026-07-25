@@ -4,7 +4,7 @@ import Section57Closure.M0Bridge
 import Section57Closure.PositiveM
 
 /-!
-# The single lower-bound verification boundary after Section 4
+# Closure of the lower-bound verification boundary
 
 Normalization, cheap-cover extraction, the orbit/frontier bounds, the
 route-specific permutation map, Euler reduction, and exact 152-case registry

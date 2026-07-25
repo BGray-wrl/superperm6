@@ -1,5 +1,13 @@
 # Additive Section 5--7 verification ledger
 
+> **Superseded snapshot (2026-07-22).**  This ledger records the state of this
+> layer *before* the boundary was closed on 2026-07-23.  Everything it lists as
+> verified is still verified, but the sections below on remaining obligations —
+> `M0CoverBridge`, the positive-`m` bridge, and the multi-reset searches — were
+> subsequently discharged in `M0Bridge.lean`, `PositiveM.lean`, `SearchCore.lean`,
+> and `Capacity.lean`.  For the current state see `../VERIFICATION_LEDGER.md`
+> section 2.  Kept as a record of the intermediate position.
+
 ## Fully verified in this layer
 
 1. Value relabeling preserves row endpoints, distinguished blocks, visible

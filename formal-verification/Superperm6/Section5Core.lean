@@ -5,9 +5,10 @@ import Superperm6.Rows
 # Verified core facts for the Section 5 bridge
 
 This file proves the definition-level parts of the distinguished-row and
-safe-surgery arguments.  It does not claim the full cover-to-certificate
+safe-surgery arguments.  It does not itself carry the full cover-to-certificate
 bridge: the global choice and accounting of retained rows, represented gaps,
-and concealed payload remain a separate obligation.
+and concealed payload are proved separately, in `CoarsenBridge` and
+`CoarsenAccounting`.
 -/
 
 namespace Superperm6

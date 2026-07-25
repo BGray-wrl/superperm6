@@ -1,10 +1,11 @@
 # Section 5--7 closure layer
 
 This directory is an additive, isolated Lean development over the established
-`Superperm6` library.  It advances the verification boundary without changing
-or assuming the existing admitted theorem.
+`Superperm6` library.  It never assumes anything from the main library's
+lower-bound assembly; the dependency runs one way only, and this layer is what
+closed the boundary that assembly used to admit.
 
-## Newly closed facts
+## Closed facts
 
 ### Finite row model
 
@@ -32,17 +33,18 @@ or assuming the existing admitted theorem.
   most four rows and therefore that a 24-row cover by at most five trails is
   impossible.
 
-No result above depends on the project's admitted
-`Superperm6.no_realized_registry_candidate`.
+No result above depends on `Superperm6.no_realized_registry_candidate`; the
+dependency runs the other way, and this layer is what proves it.
 
-## Exact remaining boundary
+## How the boundary was split, and closed
 
-The existing global lower-bound admission remains necessary: positive-hole
-families still require the global retained-row/gap/payload bridge and verified
-capacity/template/payload exclusions.
+`BoundaryReduction.lean` states the lower-bound obligation as two Props and
+proves neither, so that the split is recorded independently of either proof.
+Both were subsequently discharged: `M0CoverBridge` in `M0Bridge.lean`, and
+`PositiveMElimination` in `PositiveM.lean`, on top of the certified capacity
+tables and sharp forest slices.  `Superperm6.LowerBoundBoundary` combines them.
 
-For the `m=0` slice alone, the residual obligation is now exactly
-`M0CoverBridge` in `BoundaryReduction.lean`:
+The `m=0` half is `M0CoverBridge`:
 
 ```lean
 def M0CoverBridge : Prop :=
@@ -53,9 +55,7 @@ def M0CoverBridge : Prop :=
 
 This statement contains only the route-to-macrotrail construction and safe
 cyclic coarsening.  Its route-side consequences and its finite contradiction
-are fully verified on opposite sides.  `BoundaryReduction.lean` also records
-the exact split between this bridge and the remaining positive-`m`
-elimination, without admitting either statement.
+are verified on opposite sides.
 
 The commands below were rerun on 2026-07-22.  Exact results and the distinction
 between Lean proofs and executable corroboration are recorded in

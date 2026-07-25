@@ -3,10 +3,13 @@ import Superperm6.Registry
 /-!
 # Verified arithmetic consequences of the finite tables
 
-The capacity entries themselves came from external exhaustive programs and
-are deliberately *not* promoted to Lean theorems here.  This file records
-the published data and verifies all straightforward arithmetic extracted
-from it: the `B` table, convolutions, monotonicity, and strict comparisons.
+This file records the published capacity data and verifies all straightforward
+arithmetic extracted from it: the `B` table, convolutions, monotonicity, and
+strict comparisons.  The entries are taken as data *here* so that this file
+stays independent of the finite-search layer; they are not assumed globally.
+Every one of the 61 `c(X,H)` entries is proved about the real `MarkedRow`
+model in `Section57Closure.Capacity`, on top of the search-completeness
+theorems of `Section57Closure.SearchCore`.
 -/
 
 namespace Superperm6

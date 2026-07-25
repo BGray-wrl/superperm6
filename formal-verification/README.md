@@ -87,8 +87,9 @@ Library `Section57Closure` — the finite side:
   152 registry cases.
 
 `docs/` holds the module specifications written
-while the development was being built.  They describe the intended
-architecture and are not load-bearing.
+while the development was being built, and `WORKLOG.md` is its dated log.
+They record intent and history, not the final state — some describe work that
+was still open when they were written — and nothing depends on them.
 
 ## Relationship to the Python supplement
 
