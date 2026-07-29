@@ -17,7 +17,8 @@ pass.
 
 ## Before external submission
 
-The author field is deliberately blank in all three documents.  Fill in the
-author name, and add affiliation, email, ORCID, funding and
-conflict-of-interest statements, a repository DOI, and a distribution license
-as the venue requires.  None of these affect the compiled mathematics.
+The manuscript carries the author line (Benjamin Grayzel, Claude Fable 5,
+GPT Sol 5.6 Pro); the synopsis and the note deliberately leave theirs blank.
+Add affiliation, email, ORCID, funding and conflict-of-interest statements,
+and a repository DOI as the venue requires.  None of these affect the
+compiled mathematics.

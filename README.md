@@ -80,4 +80,7 @@ commit history also remains in that workspace.
 
 ## License
 
-No license is declared yet.  Add one before publishing.
+Code — the Lean development, the Python supplement, and the build tooling — is
+under the [MIT License](LICENSE).  The paper and its companion documents in
+`paper/` are under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+(see `paper/LICENSE`).

@@ -5,9 +5,14 @@ type: article
 authors:
   - family-names: Grayzel
     given-names: Benjamin
-date-released: 2026-07-19
-version: 1.0.0
+  - name: "Claude Fable 5 (Anthropic)"
+  - name: "GPT Sol 5.6 Pro (OpenAI)"
+date-released: 2026-07-29
+version: 1.1.0
+license: MIT
 keywords:
   - superpermutation
   - shortest common superstring
   - computer-assisted proof
+  - formal verification
+  - Lean 4
