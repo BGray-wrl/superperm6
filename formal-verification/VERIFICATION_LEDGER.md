@@ -131,7 +131,7 @@ proved (Superperm6/LowerBoundBoundary.lean) from two pillars via
 Consequently `no_normalized_hamiltonian_route_of_weight_at_most_865`,
 `no_hamiltonian_route_of_weight_at_most_865`, the lower bound, and
 `main_theorem` are now in the fully verified partition.  The axiom audit
-(`lake env lean AxiomAudit.lean`, exit 0) reports **no `sorryAx`**
+(`lake -q lean AxiomAudit.lean`, exit 0) reports **no `sorryAx`**
 anywhere; `main_theorem` depends only on `propext`, `Classical.choice`,
 `Quot.sound`, and theorem-specific `native_decide` evaluation axioms for
 finite computations.  A project-wide grep confirms zero `sorry` terms and
@@ -177,24 +177,29 @@ adding its intended hypotheses.  The audit found these qualifications.
    delete cost-three edges.  Calling all new breaks “cost-four connectors” is
    false terminology, although the capped-cover arithmetic itself is valid.
 
-6. **Global Section 5 bridge (still underspecified).**  The local hole-run,
-   endpoint, component-disjointness, and safe-pair facts are now formalized,
-   but the prose does not yet define one object carrying actual selected
-   intervals, gap labels, trail positions, discarded faces, represented
-   omissions, and off-block payload simultaneously.  That missing object is
-   why the global bridge remains inside the single boundary.
+6. **Global Section 5 bridge (resolved in Lean; compressed in prose).**  An
+   earlier audit found that the manuscript did not define one object carrying
+   selected intervals, gap labels, trail positions, discarded faces,
+   represented omissions, and off-block payload simultaneously.  The Lean
+   development now carries these invariants through the
+   `Surgery`/`Chains`/`Coarsen*` chain and closes the route-to-model bridge in
+   `coarsen_bridge_cases`.  The qualification now concerns exposition in the
+   manuscript, not a remaining formal boundary.
 
-7. **Most reset and marked capacities remain external.**  P2 and the complete
-   two-reset `555 r 555 s 555` obstruction are now Lean theorems.  The stronger
-   local premise `N₅≤4τ+2X`, the searches with three through five resets,
-   marked-row thresholds, and sharp template/payload exclusions remain
-   executable finite claims rather than Lean theorems.
+7. **Reset and marked capacities (resolved by trusted native evaluation).**
+   P2, the complete two-reset obstruction, the searches with three through
+   five resets, marked-row thresholds, and the sharp template/payload
+   exclusions are connected to the declarative search spaces by completeness
+   theorems in `SearchCore`, `Capacity`, `SharpSlices`, and `Eliminations`.
+   Their finite conclusions retain the explicitly documented
+   `native_decide` evaluator/compiler trust boundary.
 
-8. **Proof-certificate gap.**  The 14-stage replay is deterministic and
-   fail-closed, but several verifiers share interval-building definitions and
-   the JSON files omit the failed-state closure needed for independent proof
-   checking.  This is the likely practical barrier to an end-to-end Lean
-   proof, not memory or CPU on the specified machine.
+8. **External proof-certificate gap (no longer part of the theorem's trust
+   base).**  The Python replay's shared interval-building definitions and
+   compact JSON certificates are not independently checkable proof objects.
+   The final theorem does not rely on them: the corresponding searches and
+   completeness links are present in Lean.  The remaining non-kernel trust is
+   the theorem-specific `native_decide` evaluation axioms described above.
 
 The direct unsymmetry-reduced Lean formulation of pruning rule P2 was
 deliberately abandoned after a bounded compile attempt.  The replacement in

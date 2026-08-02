@@ -31,6 +31,21 @@ Beyond the Lean kernel the trust base is exactly one thing: the
 `native_decide` evaluator and code generator used for the finite
 enumerations.  `AxiomAudit.lean` exposes those per-theorem axioms.
 
+## Proof Blueprint
+
+The `blueprint/` library connects the mathematical statement to the compiled
+Lean declarations and renders the upper bound, lower-bound reduction, trust
+boundary, and independent review as a dependency graph.  Generate and check
+the HTML site with:
+
+```sh
+lake exe vbp build
+lake exe vbp check
+```
+
+The generated entry point is `_out/site/html-multi/index.html`; generated
+output is intentionally ignored by Git.
+
 ## Reproduce
 
 Install [`elan`](https://github.com/leanprover/elan); it reads
@@ -39,8 +54,8 @@ Install [`elan`](https://github.com/leanprover/elan); it reads
 ```sh
 lake exe cache get      # optional: prebuilt mathlib oleans, saves a long build
 lake build
-lake env lean AxiomAudit.lean
-lake env lean Section57Closure/AxiomAudit.lean
+lake -q lean AxiomAudit.lean
+lake build Section57Closure.AxiomAudit
 grep -rn '\bsorry\b' --include='*.lean' Superperm6 Section57Closure *.lean
 ```
 

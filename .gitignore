@@ -2,6 +2,10 @@
 .lake/
 .elan/
 
+# Generated Verso Blueprint site
+_out/
+.playwright-cli/
+
 # LaTeX intermediates
 *.aux
 *.bbl.bak

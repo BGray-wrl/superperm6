@@ -3,11 +3,11 @@ import Section57Closure.M0Certificate
 import Section57Closure.FiniteTrailSearch
 
 /-!
-# Honest residual boundary after the new Section 5--7 work
+# Split interface for the Section 5--7 closure
 
-No theorem in this file is admitted.  It identifies the exact additional
-statement which would close the hole-free slice and separates that slice from
-the still-unformalized positive-hole eliminations.
+This file records the exact decomposition of the former lower-bound boundary.
+The two propositions defined here are proved in `M0Bridge.lean` and
+`PositiveM.lean`, then assembled by `Superperm6.LowerBoundBoundary`.
 -/
 
 namespace Superperm6.Section57Closure

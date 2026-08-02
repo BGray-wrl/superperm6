@@ -11,9 +11,9 @@ that it is a directed metric is generic for equal-length lists.
 
 namespace Superperm6
 
-abbrev Symbol := Fin 6
-abbrev Perm6 := Equiv.Perm Symbol
-abbrev Word := List Symbol
+abbrev Symbol6 := Fin 6
+abbrev Perm6 := Equiv.Perm Symbol6
+abbrev Word := List Symbol6
 
 /-- The six-letter word associated with a permutation. -/
 def permWord (p : Perm6) : Word := List.ofFn p
@@ -197,7 +197,7 @@ theorem d_triangle (p q r : Perm6) : d p r ≤ d p q + d q r := by
 
 /-! ## The rotation and insertion maps -/
 
-private def rotIndexFn : Symbol → Symbol
+private def rotIndexFn : Symbol6 → Symbol6
   | ⟨0, _⟩ => 1
   | ⟨1, _⟩ => 2
   | ⟨2, _⟩ => 3
@@ -205,7 +205,7 @@ private def rotIndexFn : Symbol → Symbol
   | ⟨4, _⟩ => 5
   | ⟨_, _⟩ => 0
 
-private def insertIndexFn : Symbol → Symbol
+private def insertIndexFn : Symbol6 → Symbol6
   | ⟨0, _⟩ => 1
   | ⟨1, _⟩ => 2
   | ⟨2, _⟩ => 3
@@ -213,7 +213,7 @@ private def insertIndexFn : Symbol → Symbol
   | ⟨4, _⟩ => 0
   | ⟨_, _⟩ => 5
 
-private def nondecompTwoIndexFn : Symbol → Symbol
+private def nondecompTwoIndexFn : Symbol6 → Symbol6
   | ⟨0, _⟩ => 2
   | ⟨1, _⟩ => 3
   | ⟨2, _⟩ => 4
@@ -221,7 +221,7 @@ private def nondecompTwoIndexFn : Symbol → Symbol
   | ⟨4, _⟩ => 1
   | ⟨_, _⟩ => 0
 
-private def rotIndexInvFn : Symbol → Symbol
+private def rotIndexInvFn : Symbol6 → Symbol6
   | ⟨0, _⟩ => 5
   | ⟨1, _⟩ => 0
   | ⟨2, _⟩ => 1
@@ -229,7 +229,7 @@ private def rotIndexInvFn : Symbol → Symbol
   | ⟨4, _⟩ => 3
   | ⟨_, _⟩ => 4
 
-private def insertIndexInvFn : Symbol → Symbol
+private def insertIndexInvFn : Symbol6 → Symbol6
   | ⟨0, _⟩ => 4
   | ⟨1, _⟩ => 0
   | ⟨2, _⟩ => 1
@@ -237,7 +237,7 @@ private def insertIndexInvFn : Symbol → Symbol
   | ⟨4, _⟩ => 3
   | ⟨_, _⟩ => 5
 
-private def nondecompTwoIndexInvFn : Symbol → Symbol
+private def nondecompTwoIndexInvFn : Symbol6 → Symbol6
   | ⟨0, _⟩ => 5
   | ⟨1, _⟩ => 4
   | ⟨2, _⟩ => 0
@@ -245,19 +245,19 @@ private def nondecompTwoIndexInvFn : Symbol → Symbol
   | ⟨4, _⟩ => 2
   | ⟨_, _⟩ => 3
 
-def rotIndex : Equiv.Perm Symbol where
+def rotIndex : Equiv.Perm Symbol6 where
   toFun := rotIndexFn
   invFun := rotIndexInvFn
   left_inv := by native_decide
   right_inv := by native_decide
 
-def insertIndex : Equiv.Perm Symbol where
+def insertIndex : Equiv.Perm Symbol6 where
   toFun := insertIndexFn
   invFun := insertIndexInvFn
   left_inv := by native_decide
   right_inv := by native_decide
 
-def nondecompTwoIndex : Equiv.Perm Symbol where
+def nondecompTwoIndex : Equiv.Perm Symbol6 where
   toFun := nondecompTwoIndexFn
   invFun := nondecompTwoIndexInvFn
   left_inv := by native_decide

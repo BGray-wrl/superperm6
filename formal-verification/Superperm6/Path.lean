@@ -93,7 +93,7 @@ theorem routeWord_isSuperpermutation {route : List Perm6}
 theorem hamiltonian_route_nonempty {route : List Perm6}
     (hroute : IsHamiltonianRoute route) : route ≠ [] := by
   intro hnil
-  have := hroute.2 (Equiv.refl Symbol)
+  have := hroute.2 (Equiv.refl Symbol6)
   simp [hnil] at this
 
 theorem word_of_hamiltonian_route {route : List Perm6}
@@ -190,7 +190,7 @@ theorem route_of_superpermutation (w : Word) (h : IsSuperpermutation w) :
   refine ⟨route, ⟨hnodup, hall⟩, ?_⟩
   have hrouteNonempty : route ≠ [] := by
     intro hempty
-    have hmem := hall (Equiv.refl Symbol)
+    have hmem := hall (Equiv.refl Symbol6)
     rw [hempty] at hmem
     simp at hmem
   obtain ⟨p, ps, hr⟩ := List.exists_cons_of_ne_nil hrouteNonempty

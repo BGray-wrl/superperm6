@@ -12,6 +12,7 @@ by `native_decide`; apart from those, the only axioms are `propext`,
 -/
 
 #print axioms Superperm6.exact_path_formulation
+#print axioms Superperm6.witness_parses
 #print axioms Superperm6.witness_isSuperpermutation
 #print axioms Superperm6.admissible_profile_count
 #print axioms Superperm6.validFamilies_eq_published

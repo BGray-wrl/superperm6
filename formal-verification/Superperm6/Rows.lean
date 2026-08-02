@@ -4,15 +4,21 @@ import Superperm6.Basic
 # Cyclic rows and the full-block successor
 
 This file formalizes the definition-level finite row model from Sections 5--6
-and proves the full-block successor lemma by exhaustive kernel-checked
+and proves the full-block successor lemma by exhaustive trusted native
 evaluation over the 720 oriented starts.
 -/
 
 namespace Superperm6
 
-abbrev Triple := List Symbol
+/-- Endpoint triples use the same list operations as words.  The concrete
+constructors below prove that every endpoint exposed by the row model has
+length three; the abstract surgery layer only needs endpoint equality. -/
+abbrev Triple := List Symbol6
 
 def alpha (p : Perm6) : Triple := (permWord p).take 3
+
+@[simp] theorem alpha_length (p : Perm6) : (alpha p).length = 3 := by
+  simp [alpha]
 
 /-- Inverse rotation, using `R^5` because `R` has order six. -/
 def Rinv (p : Perm6) : Perm6 := (R^[5]) p
@@ -31,6 +37,9 @@ def Row.lastState (row : Row) : Perm6 :=
 def Row.beta (row : Row) : Triple :=
   (permWord (Rinv row.lastState)).drop 3
 
+@[simp] theorem Row.beta_length (row : Row) : row.beta.length = 3 := by
+  simp [Row.beta]
+
 def Row.block (row : Row) : Finset Perm6 := fBlock row.start
 
 def Row.classMask (row : Row) : Finset (Finset Perm6) :=
@@ -42,6 +51,10 @@ theorem oriented_row_count : Fintype.card Row = 3600 := by
 def rowOfLength (p : Perm6) (length : Fin 5) : Row := ⟨p, length⟩
 
 def tripleAt (p : Perm6) (i j k : Fin 6) : Triple := [p i, p j, p k]
+
+@[simp] theorem tripleAt_length (p : Perm6) (i j k : Fin 6) :
+    (tripleAt p i j k).length = 3 := by
+  simp [tripleAt]
 
 /-- The complete endpoint table (5.3).  Codes `0`--`4` represent lengths
 `1`--`5`, respectively. -/
@@ -69,7 +82,7 @@ instance (p q : Perm6) : Decidable (FullCompatibleDisjoint p q) :=
   inferInstanceAs (Decidable
     ((fullRow p).beta = alpha q ∧ Disjoint (fullClassMask p) (fullClassMask q)))
 
-private def gIndexFn : Symbol → Symbol
+private def gIndexFn : Symbol6 → Symbol6
   | ⟨0, _⟩ => 1
   | ⟨1, _⟩ => 2
   | ⟨2, _⟩ => 3
@@ -77,7 +90,7 @@ private def gIndexFn : Symbol → Symbol
   | ⟨4, _⟩ => 4
   | ⟨_, _⟩ => 5
 
-private def gIndexInvFn : Symbol → Symbol
+private def gIndexInvFn : Symbol6 → Symbol6
   | ⟨0, _⟩ => 3
   | ⟨1, _⟩ => 0
   | ⟨2, _⟩ => 1
@@ -85,7 +98,7 @@ private def gIndexInvFn : Symbol → Symbol
   | ⟨4, _⟩ => 4
   | ⟨_, _⟩ => 5
 
-def gIndex : Equiv.Perm Symbol where
+def gIndex : Equiv.Perm Symbol6 where
   toFun := gIndexFn
   invFun := gIndexInvFn
   left_inv := by native_decide

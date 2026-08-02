@@ -66,12 +66,10 @@ between Lean proofs and executable corroboration are recorded in
 From `formal-verification`:
 
 ```sh
-export ELAN_HOME="$PWD/.elan"
-./.elan/bin/lake build
-./.elan/bin/lake env lean AxiomAudit.lean
-./.elan/bin/lake env lean Section57Closure/AxiomAudit.lean
+lake build
+lake -q lean AxiomAudit.lean
+lake build Section57Closure.AxiomAudit
 rg -n '^[[:space:]]*sorry[[:space:]]*$' --glob '*.lean' .
 ```
 
-The last command must still report only the deliberately unchanged line in
-`Superperm6/LowerBoundBoundary.lean`.
+The last command must report no matches.

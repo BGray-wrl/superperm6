@@ -515,7 +515,7 @@ connected. -/
 theorem orbitGraph_connected {route : List Perm6}
     (hroute : IsHamiltonianRoute route) (hnormal : IsNormalizedRoute route) :
     (orbitGraph route hroute).Connected := by
-  let anyClass := rotationClassOf (Equiv.refl Symbol)
+  let anyClass := rotationClassOf (Equiv.refl Symbol6)
   let anyStart := baseRunStart route hroute anyClass
   letI : Nonempty (TouchedBlock route) := ⟨startBlock anyStart⟩
   apply SimpleGraph.Connected.mk
