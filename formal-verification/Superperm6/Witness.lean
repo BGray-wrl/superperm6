@@ -14,7 +14,7 @@ namespace Superperm6
 def witnessText : String :=
   include_str ".." / "data" / "superperm6_872_clean.txt"
 
-def digit? : Char → Option Symbol
+def digit? : Char → Option Symbol6
   | '1' => some 0
   | '2' => some 1
   | '3' => some 2

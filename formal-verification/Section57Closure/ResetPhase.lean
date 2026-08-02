@@ -67,7 +67,7 @@ def relabelRow (σ : Perm6) (row : Row) : Row where
   start := relabelPerm σ row.start
   lengthCode := row.lengthCode
 
-@[simp] theorem relabelPerm_apply (σ p : Perm6) (i : Symbol) :
+@[simp] theorem relabelPerm_apply (σ p : Perm6) (i : Symbol6) :
     relabelPerm σ p i = σ (p i) := rfl
 
 @[simp] theorem relabelPerm_F (σ p : Perm6) :

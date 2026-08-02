@@ -10,7 +10,7 @@ evaluation over the 720 oriented starts.
 
 namespace Superperm6
 
-abbrev Triple := List Symbol
+abbrev Triple := List Symbol6
 
 def alpha (p : Perm6) : Triple := (permWord p).take 3
 
@@ -69,7 +69,7 @@ instance (p q : Perm6) : Decidable (FullCompatibleDisjoint p q) :=
   inferInstanceAs (Decidable
     ((fullRow p).beta = alpha q ∧ Disjoint (fullClassMask p) (fullClassMask q)))
 
-private def gIndexFn : Symbol → Symbol
+private def gIndexFn : Symbol6 → Symbol6
   | ⟨0, _⟩ => 1
   | ⟨1, _⟩ => 2
   | ⟨2, _⟩ => 3
@@ -77,7 +77,7 @@ private def gIndexFn : Symbol → Symbol
   | ⟨4, _⟩ => 4
   | ⟨_, _⟩ => 5
 
-private def gIndexInvFn : Symbol → Symbol
+private def gIndexInvFn : Symbol6 → Symbol6
   | ⟨0, _⟩ => 3
   | ⟨1, _⟩ => 0
   | ⟨2, _⟩ => 1
@@ -85,7 +85,7 @@ private def gIndexInvFn : Symbol → Symbol
   | ⟨4, _⟩ => 4
   | ⟨_, _⟩ => 5
 
-def gIndex : Equiv.Perm Symbol where
+def gIndex : Equiv.Perm Symbol6 where
   toFun := gIndexFn
   invFun := gIndexInvFn
   left_inv := by native_decide
