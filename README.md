@@ -26,7 +26,8 @@ assessment are recorded in
 | path | what |
 |---|---|
 | `paper/` | the manuscript (18 pp), a 7-page auditable synopsis, and a 1-page note |
-| `formal-verification/` | the Lean 4 development (44 files) — the trust base for the result |
+| `formal-verification/` | the Lean 4 development — the trust base for the result |
+| `formal-verification/blueprint/` | the Verso Blueprint statement and proof-dependency site |
 | `supplement/` | a Python suite (55 files) that independently replays every finite claim |
 | `audits/` | adversarial audit records for the paper, the synopsis, and the finite searches |
 
@@ -49,6 +50,16 @@ lake build Section57Closure.AxiomAudit
 The build runs about 8500 jobs.  The two audit files print the axiom set of
 each headline theorem; none contains `sorryAx`.  See
 `formal-verification/VERIFICATION_LEDGER.md` for the claim-by-claim account.
+
+**Browse the proof Blueprint.** From `formal-verification/`:
+
+```sh
+lake exe vbp build
+lake exe vbp check
+```
+
+The generated dependency graph, progress summary, and review record are in
+`_out/site/html-multi/index.html`.
 
 **Replay the finite claims independently.** From `supplement/` with Python 3.9
 and `ortools==9.15.6755`, assertions enabled:
