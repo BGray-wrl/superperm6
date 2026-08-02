@@ -23,9 +23,21 @@ def digit? : Char → Option Symbol6
   | '6' => some 5
   | _ => none
 
-/-- The newline in the canonical text file is ignored; digits `1`--`6` are
-represented internally by `Fin 6` values `0`--`5`. -/
-def witness : Word := witnessText.toList.filterMap digit?
+/-- Parse decimal digits one through six, represented internally by elements
+of the six-element finite type.  One final newline is permitted because the
+frozen file is POSIX text; every other non-digit makes parsing fail. -/
+def parseWitnessText (text : String) : Option Word :=
+  let chars := text.toList
+  let chars := if chars.getLast? = some '\n' then chars.dropLast else chars
+  chars.mapM digit?
+
+/-- The checked witness.  The empty default makes a malformed embedded file
+fail the length and coverage theorems below instead of silently dropping
+unexpected characters. -/
+def witness : Word := (parseWitnessText witnessText).getD []
+
+theorem witness_parses : parseWitnessText witnessText = some witness := by
+  native_decide
 
 theorem witness_length : witness.length = 872 := by native_decide
 

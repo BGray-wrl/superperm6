@@ -14,6 +14,13 @@ contains no `sorry` and declares no axioms of its own; `main_theorem` depends
 only on `propext`, `Classical.choice`, `Quot.sound`, and the theorem-specific
 evaluation axioms that `native_decide` emits for the finite computations.
 
+## Independent review
+
+[Alok Singh](https://alok.github.io) has read and believes the Lean code to be
+a correct formalization.  The scope and trust-boundary qualification for that
+assessment are recorded in
+[`audits/alok-singh-formalization-review.md`](audits/alok-singh-formalization-review.md).
+
 ## Layout
 
 | path | what |
@@ -35,8 +42,8 @@ then from `formal-verification/`:
 ```sh
 lake exe cache get      # optional: prebuilt mathlib oleans, saves a long build
 lake build
-lake env lean AxiomAudit.lean
-lake env lean Section57Closure/AxiomAudit.lean
+lake -q lean AxiomAudit.lean
+lake build Section57Closure.AxiomAudit
 ```
 
 The build runs about 8500 jobs.  The two audit files print the axiom set of

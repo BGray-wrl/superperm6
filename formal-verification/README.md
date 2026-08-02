@@ -39,8 +39,8 @@ Install [`elan`](https://github.com/leanprover/elan); it reads
 ```sh
 lake exe cache get      # optional: prebuilt mathlib oleans, saves a long build
 lake build
-lake env lean AxiomAudit.lean
-lake env lean Section57Closure/AxiomAudit.lean
+lake -q lean AxiomAudit.lean
+lake build Section57Closure.AxiomAudit
 grep -rn '\bsorry\b' --include='*.lean' Superperm6 Section57Closure *.lean
 ```
 
